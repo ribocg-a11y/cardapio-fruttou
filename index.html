@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital — Fruttou Sucos Naturais</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --verde: #1E5427;
+      --verde-escuro: #143A1B;
+      --verde-suave: #EBF3EC;
+      --terracota: #C54E1A;
+      --terracota-suave: #FDF0EA;
+      --dourado: #F2A31B;
+      --dourado-suave: #FFF7E6;
+      --carvao: #36342F;
+      --cinza: #68655E;
+      --creme: #F8F1E3;
+      --branco: #FFFDF9;
+      --borda: #E6DEC8;
+      --sombra: 0 8px 24px rgba(30, 84, 39, 0.08);
+      --raio: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--creme);
+      color: var(--carvao);
+      line-height: 1.5;
+      padding-bottom: 112px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Cabeçalho da Marca */
+    header.brand-header {
+      background: linear-gradient(160deg, var(--branco) 0%, #F3EAD6 100%);
+      border-bottom: 1px solid var(--borda);
+      padding: 20px 0 18px;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      line-height: 1;
+    }
+
+    .brand-wordmark .f-green { color: var(--verde); }
+    .brand-wordmark .rutt-dark { color: var(--carvao); }
+    .brand-wordmark .o-fruit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--dourado), var(--terracota));
+      color: #fff;
+      font-size: 0.9rem;
+      margin: 0 1px;
+      box-shadow: 0 2px 6px rgba(197, 78, 26, 0.25);
+    }
+    .brand-wordmark .o-fruit::after {
+      content: "🍃";
+      position: absolute;
+      top: -9px;
+      right: -5px;
+      font-size: 0.72rem;
+    }
+    .brand-wordmark .u-terra { color: var(--terracota); }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-top: 3px;
+    }
+
+    .whatsapp-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: var(--verde);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(30, 84, 39, 0.2);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .whatsapp-quick-btn:hover {
+      background-color: var(--verde-escuro);
+      transform: translateY(-1px);
+    }
+
+    .brand-tagline {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--cinza);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      background-color: var(--verde-suave);
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Seletor de Modo: Pedir Online | Visual / PDF | Texto Whats */
+    .mode-switcher-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(248, 241, 227, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borda);
+      padding: 10px 0;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: #EDE3CE;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--carvao);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 9px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .mode-tab.active {
+      background-color: var(--verde);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(30, 84, 39, 0.22);
+    }
+
+    .view-panel {
+      display: none;
+      padding-top: 18px;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    /* Busca e Categorias (Modo Interativo) */
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--borda);
+      background-color: var(--branco);
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--carvao);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--verde);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cinza);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .category-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      margin-bottom: 16px;
+    }
+
+    .category-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1.5px solid var(--borda);
+      background-color: var(--branco);
+      color: var(--carvao);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background-color: var(--terracota);
+      border-color: var(--terracota);
+      color: #fff;
+    }
+
+    /* Cartões de Categoria e Itens */
+    .menu-section {
+      background-color: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--sombra);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--creme);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--verde);
+    }
+
+    .section-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--dourado-suave);
+      color: #9A5E00;
+      border: 1px solid #F7DFAA;
+    }
+
+    .size-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .size-btn {
+      border: 1.5px solid var(--borda);
+      background-color: var(--creme);
+      color: var(--carvao);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.15s ease;
+    }
+
+    .size-btn.selected {
+      background-color: var(--verde-suave);
+      border-color: var(--verde);
+      color: var(--verde);
+    }
+
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .flavor-card {
+      border: 1px solid var(--borda);
+      background-color: #FFFDF9;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .flavor-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--carvao);
+    }
+
+    .flavor-desc {
+      font-size: 0.8rem;
+      color: var(--cinza);
+      margin-top: 3px;
+    }
+
+    .flavor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .price-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--terracota);
+    }
+
+    .add-btn {
+      background-color: var(--verde);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background-color: var(--verde-escuro);
+    }
+
+    /* Construtor Personalizado (Salada / Overnight Oats & Sanduíche) */
+    .builder-step {
+      background-color: #FCF9F2;
+      border: 1px solid #EAE0C8;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .builder-step-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--carvao);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .limit-badge {
+      font-size: 0.72rem;
+      color: var(--terracota);
+      background-color: var(--terracota-suave);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .option-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .opt-pill {
+      border: 1px solid #D8CEB6;
+      background-color: #fff;
+      color: var(--carvao);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .opt-pill.selected {
+      background-color: var(--verde);
+      border-color: var(--verde);
+      color: #fff;
+    }
+
+    .opt-pill:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .builder-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background-color: var(--verde-suave);
+      border: 1px solid #C6DEC9;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    /* Smoothies & Shakes */
+    .shake-card {
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background-color: #FFFDF9;
+    }
+
+    .shake-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .shake-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .shake-controls select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #D8CEB6;
+      background-color: #fff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      color: var(--carvao);
+    }
+
+    /* Barra Flutuante da Sacola */
+    .cart-float-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: var(--verde-escuro);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .cart-float-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cart-open-btn {
+      background-color: var(--dourado);
+      color: var(--carvao);
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* Modal da Sacola */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(24, 23, 20, 0.58);
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: var(--branco);
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--creme);
+    }
+
+    .remove-link {
+      background: none;
+      border: none;
+      color: var(--terracota);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-top: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid #D8CEB6;
+      font-family: inherit;
+      font-size: 0.85rem;
+      background-color: #fff;
+    }
+
+    .send-wa-btn {
+      margin-top: 14px;
+      width: 100%;
+      background-color: var(--verde);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Aba Visual / PDF */
+    .pdf-poster {
+      background-color: var(--branco);
+      border: 2px solid var(--verde);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--sombra);
+    }
+
+    .pdf-top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .print-btn {
+      background-color: var(--terracota);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .pdf-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .pdf-box {
+      border: 1px solid var(--borda);
+      background-color: #FCF9F2;
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .pdf-box-title {
+      background-color: var(--verde);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 9px;
+    }
+
+    .pdf-box-title.gold {
+      background-color: #C8820A;
+    }
+
+    .pdf-box-title.terra {
+      background-color: var(--terracota);
+    }
+
+    .pdf-list {
+      list-style: none;
+      font-size: 0.82rem;
+    }
+
+    .pdf-list li {
+      padding: 3px 0;
+      border-bottom: 1px dashed #E5DCC6;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pdf-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Aba Texto WhatsApp */
+    .wa-copy-box {
+      background-color: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 18px;
+      box-shadow: var(--sombra);
+    }
+
+    .wa-pre {
+      white-space: pre-wrap;
+      background-color: #F6F2E9;
+      border: 1px solid #E2D8C1;
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      color: var(--carvao);
+      margin-top: 12px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .copy-btn {
+      background-color: var(--verde);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    @media print {
+      .mode-switcher-wrap, .cart-float-bar, .print-btn, .whatsapp-quick-btn {
+        display: none !important;
+      }
+      body {
+        background-color: #fff;
+        padding-bottom: 0;
+      }
+      .view-panel {
+        display: none !important;
+      }
+      #panel-pdf {
+        display: block !important;
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="brand-header">
+    <div class="container">
+      <div class="brand-top">
+        <div>
+          <div class="brand-wordmark" aria-label="Fruttou">
+            <span class="f-green">F</span><span class="rutt-dark">RUTT</span><span class="o-fruit">O</span><span class="u-terra">U</span>
+          </div>
+          <div class="brand-sub">Sucos Naturais</div>
+        </div>
+        <a class="whatsapp-quick-btn" href="https://wa.me/5598983396917?text=Ol%C3%A1%20Fruttou!%20Vim%20pelo%20card%C3%A1pio%20digital." target="_blank" rel="noopener">
+          <span>WhatsApp (98) 98339-6917</span>
+        </a>
+      </div>
+      <div class="brand-tagline">
+        <span class="pill-badge">Sabor natural em cada escolha</span>
+        <span>Sucos naturais • Salada de frutas • Smoothies &amp; shakes • Lanches</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mode-switcher-wrap" aria-label="Modos do cardápio">
+    <div class="container">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" data-tab="interativo">Pedir Online</button>
+        <button type="button" class="mode-tab" data-tab="pdf">Visual / PDF</button>
+        <button type="button" class="mode-tab" data-tab="texto">Texto Whats</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. MODO INTERATIVO -->
+  <main id="panel-interativo" class="view-panel active">
+    <div class="container">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="menu-search" type="search" placeholder="Buscar sabor, fruta, whey, sanduíche ou detox..." />
+      </div>
+
+      <div class="category-chips" id="category-chips">
+        <button type="button" class="chip active" data-cat="all">Todos</button>
+        <button type="button" class="chip" data-cat="sucos-tradicionais">Sucos Naturais</button>
+        <button type="button" class="chip" data-cat="sucos-detox">Sucos Detox</button>
+        <button type="button" class="chip" data-cat="salada">Salada &amp; Overnight</button>
+        <button type="button" class="chip" data-cat="smoothies">Smoothies &amp; Shakes</button>
+        <button type="button" class="chip" data-cat="lanches">Lanches Saudáveis</button>
+        <button type="button" class="chip" data-cat="bebidas">Outras Bebidas</button>
+      </div>
+
+      <!-- Sucos Naturais Tradicionais -->
+      <section class="menu-section searchable-section" data-cat="sucos-tradicionais">
+        <div class="section-header">
+          <h2 class="section-title">Sucos Naturais Tradicionais</h2>
+          <span class="section-tag">Escolha o tamanho</span>
+        </div>
+        <div class="size-toggle-row" id="juice-size-selector">
+          <button type="button" class="size-btn selected" data-size="300ml" data-price="9.90">
+            <span>300ml</span>
+            <span>R$ 9,90</span>
+          </button>
+          <button type="button" class="size-btn" data-size="500ml" data-price="14.90">
+            <span>500ml</span>
+            <span>R$ 14,90</span>
+          </button>
+        </div>
+        <div class="flavor-grid" id="traditional-juices-list"></div>
+      </section>
+
+      <!-- Sucos Detox -->
+      <section class="menu-section searchable-section" data-cat="sucos-detox">
+        <div class="section-header">
+          <h2 class="section-title">Sucos Detox</h2>
+          <span class="section-tag">300ml R$ 9,90 • 500ml R$ 14,90</span>
+        </div>
+        <div class="flavor-grid" id="detox-juices-list"></div>
+      </section>
+
+      <!-- Monte sua Salada de Frutas • overnight oats -->
+      <section class="menu-section searchable-section" data-cat="salada">
+        <div class="section-header">
+          <h2 class="section-title">Monte sua Salada de Frutas • overnight oats</h2>
+          <span class="section-tag">Pote 300ml R$ 15,90 • Pote 500ml R$ 24,90</span>
+        </div>
+
+        <div class="size-toggle-row" id="salad-size-selector">
+          <button type="button" class="size-btn selected" data-size="Pote 300ml" data-price="15.90">
+            <span>Pote 300ml</span>
+            <span>R$ 15,90</span>
+          </button>
+          <button type="button" class="size-btn" data-size="Pote 500ml" data-price="24.90">
+            <span>Pote 500ml</span>
+            <span>R$ 24,90</span>
+          </button>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>1. Base (escolha 1)</span>
+            <span class="limit-badge" id="count-base">0/1 selecionada</span>
+          </div>
+          <div class="option-pills" id="salad-bases"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>2. Frutas (até 3)</span>
+            <span class="limit-badge" id="count-fruits">0/3 selecionadas</span>
+          </div>
+          <div class="option-pills" id="salad-fruits"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>3. Acompanhamentos (até 3)</span>
+            <span class="limit-badge" id="count-toppings">0/3 selecionados</span>
+          </div>
+          <div class="option-pills" id="salad-toppings"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>4. Molho (até 2)</span>
+            <span class="limit-badge" id="count-sauces">0/2 selecionados</span>
+          </div>
+          <div class="option-pills" id="salad-sauces"></div>
+        </div>
+
+        <div class="builder-summary-bar">
+          <div>
+            <strong id="salad-current-label">Pote 300ml — R$ 15,90</strong>
+            <div id="salad-selection-preview" style="font-size: 0.78rem; color: var(--cinza);">Selecione a base para adicionar à sacola.</div>
+          </div>
+          <button type="button" class="add-btn" id="add-salad-btn">+ Adicionar Pote</button>
+        </div>
+      </section>
+
+      <!-- Smoothies & Shakes -->
+      <section class="menu-section searchable-section" data-cat="smoothies">
+        <div class="section-header">
+          <h2 class="section-title">Smoothies &amp; Shakes</h2>
+          <span class="section-tag">Copo 500ml R$ 26,90</span>
+        </div>
+        <div id="smoothies-list"></div>
+      </section>
+
+      <!-- Lanches Saudáveis -->
+      <section class="menu-section searchable-section" data-cat="lanches">
+        <div class="section-header">
+          <h2 class="section-title">Lanches Saudáveis</h2>
+          <span class="section-tag">R$ 15,90</span>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>Pão (escolha 1)</span>
+            <span class="limit-badge" id="count-bread">0/1</span>
+          </div>
+          <div class="option-pills" id="sand-bread"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>Proteína</span>
+            <span class="limit-badge">Peito de frango cozido e desfiado</span>
+          </div>
+          <p style="font-size: 0.82rem; color: var(--cinza);">Peito de frango cozido e desfiado incluso.</p>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>Cremosidade (escolha 1)</span>
+            <span class="limit-badge" id="count-creamy">0/1</span>
+          </div>
+          <div class="option-pills" id="sand-creamy"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>Vegetais</span>
+            <span class="limit-badge" id="count-veg">0/3</span>
+          </div>
+          <div class="option-pills" id="sand-veg"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>Complementos</span>
+            <span class="limit-badge" id="count-comp">0/4</span>
+          </div>
+          <div class="option-pills" id="sand-comp"></div>
+        </div>
+
+        <div class="builder-step">
+          <div class="builder-step-title">
+            <span>Temperos</span>
+            <span class="limit-badge" id="count-season">0/4</span>
+          </div>
+          <div class="option-pills" id="sand-season"></div>
+        </div>
+
+        <div class="builder-summary-bar">
+          <div>
+            <strong>Sanduíche Natural Artesanal — R$ 15,90</strong>
+            <div id="sand-selection-preview" style="font-size: 0.78rem; color: var(--cinza);">Personalize seu sanduíche e adicione à sacola.</div>
+          </div>
+          <button type="button" class="add-btn" id="add-sandwich-btn">+ Adicionar Sanduíche</button>
+        </div>
+      </section>
+
+      <!-- Outras Bebidas -->
+      <section class="menu-section searchable-section" data-cat="bebidas">
+        <div class="section-header">
+          <h2 class="section-title">Outras Bebidas</h2>
+          <span class="section-tag">Prontas</span>
+        </div>
+        <div class="flavor-grid" id="other-drinks-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 2. MODO VISUAL / PDF -->
+  <section id="panel-pdf" class="view-panel">
+    <div class="container">
+      <div class="pdf-top-actions">
+        <p style="font-size: 0.85rem; color: var(--cinza);">Layout otimizado para salvar em PDF, imprimir ou enviar por mensagem.</p>
+        <button type="button" class="print-btn" onclick="window.print()">Salvar / Imprimir PDF</button>
+      </div>
+
+      <div class="pdf-poster">
+        <div style="text-align: center; border-bottom: 2px solid var(--creme); padding-bottom: 14px;">
+          <div class="brand-wordmark" style="justify-content: center; font-size: 2rem;">
+            <span class="f-green">F</span><span class="rutt-dark">RUTT</span><span class="o-fruit">O</span><span class="u-terra">U</span>
+          </div>
+          <div class="brand-sub" style="margin-top: 4px;">Sucos Naturais • Cardápio</div>
+          <p style="font-size: 0.85rem; color: var(--cinza); margin-top: 6px;">Sabor natural em cada escolha • Mais saúde para o seu dia!</p>
+        </div>
+
+        <div class="pdf-grid-2">
+          <div class="pdf-box">
+            <div class="pdf-box-title">Sucos Naturais Tradicionais</div>
+            <p style="font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--terracota);">300ml R$ 9,90 • 500ml R$ 14,90</p>
+            <ul class="pdf-list">
+              <li><span>Abacaxi</span><span>Natural</span></li>
+              <li><span>Acerola</span><span>Natural</span></li>
+              <li><span>Manga</span><span>Natural</span></li>
+              <li><span>Maracujá</span><span>Natural</span></li>
+              <li><span>Melancia</span><span>Natural</span></li>
+              <li><span>Laranja</span><span>Natural</span></li>
+            </ul>
+          </div>
+
+          <div class="pdf-box">
+            <div class="pdf-box-title">Sucos Detox</div>
+            <p style="font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; color: var(--terracota);">300ml R$ 9,90 • 500ml R$ 14,90</p>
+            <ul class="pdf-list">
+              <li><span><strong>Detox 1:</strong> Abacaxi, couve, gengibre e água de coco</span></li>
+              <li><span><strong>Detox 2:</strong> Couve, maçã verde, limão, gengibre e água de coco</span></li>
+              <li><span><strong>Detox 3:</strong> Cenoura, laranja e gengibre</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdf-box" style="margin-top: 14px;">
+          <div class="pdf-box-title gold">Monte sua Salada de Frutas • overnight oats</div>
+          <p style="font-size: 0.82rem; font-weight: 700; color: var(--terracota); margin-bottom: 8px;">Pote 300ml R$ 15,90 • Pote 500ml R$ 24,90</p>
+          <div class="pdf-grid-2" style="margin-top: 4px;">
+            <div style="font-size: 0.8rem;">
+              <p><strong>1. Base (escolha 1):</strong> iogurte com chia, iogurte com tapioca ou iogurte com sagu, sorvete de chocolate ou baunilha.</p>
+              <p style="margin-top: 6px;"><strong>2. Frutas (até 3):</strong> abacaxi, manga, banana, uva roxa, morango, kiwi, melancia.</p>
+            </div>
+            <div style="font-size: 0.8rem;">
+              <p><strong>3. Acompanhamentos (até 3):</strong> castanha, semente de abóbora, amendoim, granola, coco ralado, aveia, mix de frutas secas, nozes, uva-passa.</p>
+              <p style="margin-top: 6px;"><strong>4. Molho (até 2):</strong> mel, leite condensado ou chocolate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-grid-2">
+          <div class="pdf-box">
+            <div class="pdf-box-title terra">Smoothies &amp; Shakes — Copo 500ml R$ 26,90</div>
+            <ul class="pdf-list">
+              <li><span><strong>1 - Frutas Vermelhas:</strong> framboesa, amora, morango, bebida vegetal, iogurte natural sem açúcar, gelo e adoçante/açúcar a gosto</span></li>
+              <li><span><strong>2 - Mamão, Banana &amp; Cenoura:</strong> banana e mamão congelados, cenoura fatiada, bebida vegetal gelada e mel/adoçante a gosto</span></li>
+              <li><span><strong>3 - Abacaxi, Coco &amp; Hortelã:</strong> abacaxi congelado, polpa de coco, hortelã fresca, iogurte natural congelado e água</span></li>
+              <li><span><strong>4 - Banana com Whey:</strong> bananas congeladas, iogurte natural, 1 scoop de whey protein (sem sabor ou coco) e água</span></li>
+              <li><span><strong>5 - Shake de Abacate com Whey:</strong> 1/2 abacate maduro, 1 scoop de whey (baunilha, chocolate ou neutro), 200ml de leite ou água</span></li>
+            </ul>
+          </div>
+
+          <div class="pdf-box">
+            <div class="pdf-box-title terra">Lanches Saudáveis — R$ 15,90</div>
+            <p style="font-size: 0.8rem; margin-bottom: 8px;"><strong>Sanduíche Natural Artesanal:</strong></p>
+            <ul class="pdf-list">
+              <li><span><strong>Pão:</strong> integral ou tradicional</span></li>
+              <li><span><strong>Proteína:</strong> peito de frango cozido e desfiado</span></li>
+              <li><span><strong>Cremosidade:</strong> maionese light ou requeijão cremoso</span></li>
+              <li><span><strong>Vegetais:</strong> cenoura ralada, alface e tomate em fatias</span></li>
+              <li><span><strong>Complementos:</strong> milho, azeitonas, uva-passa e cheiro-verde</span></li>
+              <li><span><strong>Temperos:</strong> sal, pimenta, orégano, azeite e limão</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pdf-box" style="margin-top: 14px;">
+          <div class="pdf-box-title">Outras Bebidas</div>
+          <ul class="pdf-list">
+            <li><span>Água sem Gás</span><strong>R$ 5,90</strong></li>
+            <li><span>Água com Gás</span><strong>R$ 6,90</strong></li>
+            <li><span>Água de Coco</span><strong>R$ 10,00</strong></li>
+            <li><span>Refrigerante</span><strong>R$ 7,90</strong></li>
+          </ul>
+        </div>
+
+        <p style="text-align: center; font-size: 0.78rem; color: var(--cinza); margin-top: 14px;">
+          FRUTTOU SUCOS NATURAIS • Pedidos e informações pelo WhatsApp (98) 98339-6917
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MODO TEXTO WHATSAPP -->
+  <section id="panel-texto" class="view-panel">
+    <div class="container">
+      <div class="wa-copy-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <h2 class="section-title" style="font-size: 1rem;">Cardápio Pronto para WhatsApp / Direct</h2>
+            <p style="font-size: 0.8rem; color: var(--cinza);">Copie e cole diretamente no WhatsApp Business ou envie para clientes.</p>
+          </div>
+          <button type="button" class="copy-btn" id="copy-wa-text-btn">Copiar Texto</button>
+        </div>
+        <pre class="wa-pre" id="wa-menu-text"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARRA FLUTUANTE DA SACOLA -->
+  <div class="cart-float-bar">
+    <div class="cart-float-inner">
+      <div>
+        <div style="font-size: 0.75rem; opacity: 0.85;">Sacola Fruttou • WhatsApp (98) 98339-6917</div>
+        <strong id="cart-summary-text" style="font-size: 0.92rem;">0 itens • R$ 0,00</strong>
+      </div>
+      <button type="button" class="cart-open-btn" id="open-cart-btn">Ver Pedido</button>
+    </div>
+  </div>
+
+  <!-- MODAL DA SACOLA -->
+  <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <h3 id="modal-title" style="font-size: 1.05rem; color: var(--verde);">Seu Pedido — Fruttou</h3>
+        <button type="button" id="close-cart-btn" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">✕</button>
+      </div>
+
+      <div id="cart-items-container">
+        <p style="font-size: 0.86rem; color: var(--cinza); padding: 14px 0;">Sua sacola está vazia.</p>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; padding-top: 12px; border-top: 2px solid var(--creme);">
+        <span>Total</span>
+        <span id="cart-total-price" style="color: var(--terracota);">R$ 0,00</span>
+      </div>
+
+      <div class="form-group">
+        <label for="customer-name">Seu nome</label>
+        <input id="customer-name" type="text" placeholder="Ex.: Ana Paula" />
+      </div>
+
+      <div class="form-group">
+        <label for="order-mode">Retirada ou entrega</label>
+        <select id="order-mode">
+          <option value="Retirada na loja">Retirada na loja</option>
+          <option value="Entrega">Entrega</option>
+        </select>
+      </div>
+
+      <button type="button" class="send-wa-btn" id="send-whatsapp-btn">
+        Enviar Pedido no WhatsApp (98) 98339-6917
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5598983396917";
+
+    const TRADITIONAL_JUICES = ["Abacaxi", "Acerola", "Manga", "Maracujá", "Melancia", "Laranja"];
+    const DETOX_JUICES = [
+      { name: "Detox 1", desc: "Abacaxi, couve, gengibre e água de coco" },
+      { name: "Detox 2", desc: "Couve, maçã verde, limão, gengibre e água de coco" },
+      { name: "Detox 3", desc: "Cenoura, laranja e gengibre" }
+    ];
+
+    const SALAD_BASES = [
+      "Iogurte com chia",
+      "Iogurte com tapioca",
+      "Iogurte com sagu",
+      "Sorvete de chocolate",
+      "Sorvete de baunilha"
+    ];
+    const SALAD_FRUITS = ["Abacaxi", "Manga", "Banana", "Uva roxa", "Morango", "Kiwi", "Melancia"];
+    const SALAD_TOPPINGS = [
+      "Castanha", "Semente de abóbora", "Amendoim", "Granola",
+      "Coco ralado", "Aveia", "Mix de frutas secas", "Nozes", "Uva-passa"
+    ];
+    const SALAD_SAUCES = ["Mel", "Leite condensado", "Chocolate"];
+
+    const SMOOTHIES = [
+      {
+        id: "sm1",
+        name: "1 - Frutas Vermelhas",
+        price: 26.90,
+        desc: "Framboesa, amora, morango, bebida vegetal, iogurte natural sem açúcar, gelo e adoçante/açúcar a gosto",
+        sweetOpts: ["Adoçante a gosto", "Açúcar a gosto", "Sem adoçar"],
+        baseOpts: ["Bebida vegetal + iogurte natural sem açúcar"]
+      },
+      {
+        id: "sm2",
+        name: "2 - Mamão, Banana & Cenoura",
+        price: 26.90,
+        desc: "Banana e mamão congelados, cenoura fatiada, bebida vegetal gelada e mel/adoçante a gosto",
+        sweetOpts: ["Mel a gosto", "Adoçante a gosto", "Sem adoçar"],
+        baseOpts: ["Bebida vegetal gelada"]
+      },
+      {
+        id: "sm3",
+        name: "3 - Abacaxi, Coco & Hortelã",
+        price: 26.90,
+        desc: "Abacaxi congelado, polpa de coco, hortelã fresca, iogurte natural congelado e água",
+        sweetOpts: ["Padrão da receita"],
+        baseOpts: ["Iogurte natural congelado e água"]
+      },
+      {
+        id: "sm4",
+        name: "4 - Banana com Whey",
+        price: 26.90,
+        desc: "Bananas congeladas, iogurte natural, 1 scoop de whey protein (sem sabor ou coco) e água",
+        sweetOpts: ["Whey Sem Sabor", "Whey Coco"],
+        baseOpts: ["Água + iogurte natural"]
+      },
+      {
+        id: "sm5",
+        name: "5 - Shake de Abacate com Whey",
+        price: 26.90,
+        desc: "1/2 abacate maduro, 1 scoop de whey (baunilha, chocolate ou neutro), 200ml de leite ou água",
+        sweetOpts: ["Whey Baunilha", "Whey Chocolate", "Whey Neutro"],
+        baseOpts: ["200ml de leite", "200ml de água"]
+      }
+    ];
+
+    const SANDWICH_OPTS = {
+      bread: ["Pão integral", "Pão tradicional"],
+      creamy: ["Maionese light", "Requeijão cremoso"],
+      veg: ["Cenoura ralada", "Alface", "Tomate em fatias"],
+      comp: ["Milho", "Azeitonas", "Uva-passa", "Cheiro-verde"],
+      season: ["Sal", "Pimenta", "Orégano", "Azeite", "Limão"]
+    };
+
+    const OTHER_DRINKS = [
+      { name: "Água sem Gás", price: 5.90 },
+      { name: "Água com Gás", price: 6.90 },
+      { name: "Água de Coco", price: 10.00 },
+      { name: "Refrigerante", price: 7.90 }
+    ];
+
+    let selectedJuiceSize = { size: "300ml", price: 9.90 };
+    let selectedSaladSize = { size: "Pote 300ml", price: 15.90 };
+
+    const saladState = {
+      base: [],
+      fruits: [],
+      toppings: [],
+      sauces: []
+    };
+
+    const sandState = {
+      bread: [],
+      creamy: [],
+      veg: [],
+      comp: [],
+      season: []
+    };
+
+    let cart = [];
+
+    function formatBRL(val) {
+      return "R$ " + Number(val).toFixed(2).replace(".", ",");
+    }
+
+    function addToCart(title, price, details = "") {
+      cart.push({
+        uid: Date.now() + Math.random().toString(36).slice(2, 7),
+        title,
+        price: Number(price),
+        details
+      });
+      renderCart();
+    }
+
+    function removeFromCart(uid) {
+      cart = cart.filter(item => item.uid !== uid);
+      renderCart();
+    }
+
+    function renderCart() {
+      const summaryEl = document.getElementById("cart-summary-text");
+      const listEl = document.getElementById("cart-items-container");
+      const totalEl = document.getElementById("cart-total-price");
+
+      const total = cart.reduce((acc, item) => acc + item.price, 0);
+      const countLabel = cart.length === 1 ? "1 item" : `${cart.length} itens`;
+      summaryEl.textContent = `${countLabel} • ${formatBRL(total)}`;
+      totalEl.textContent = formatBRL(total);
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<p style="font-size: 0.86rem; color: var(--cinza); padding: 14px 0;">Sua sacola está vazia.</p>';
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-item-row">
+          <div>
+            <div style="font-weight: 700; font-size: 0.88rem;">${item.title}</div>
+            ${item.details ? `<div style="font-size: 0.78rem; color: var(--cinza);">${item.details}</div>` : ""}
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 700; font-size: 0.88rem; color: var(--terracota);">${formatBRL(item.price)}</div>
+            <button type="button" class="remove-link" onclick="removeFromCart('${item.uid}')">Remover</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTraditionalJuices() {
+      const container = document.getElementById("traditional-juices-list");
+      container.innerHTML = TRADITIONAL_JUICES.map(flavor => `
+        <div class="flavor-card searchable-item" data-search="${flavor.toLowerCase()} suco natural">
+          <div>
+            <div class="flavor-name">Suco de ${flavor}</div>
+            <div class="flavor-desc">Suco natural tradicional (${selectedJuiceSize.size})</div>
+          </div>
+          <div class="flavor-footer">
+            <span class="price-text">${formatBRL(selectedJuiceSize.price)}</span>
+            <button type="button" class="add-btn" onclick="addToCart('Suco de ${flavor} (${selectedJuiceSize.size})', ${selectedJuiceSize.price})">+ Pedir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderDetoxJuices() {
+      const container = document.getElementById("detox-juices-list");
+      container.innerHTML = DETOX_JUICES.map(item => `
+        <div class="flavor-card searchable-item" data-search="${item.name.toLowerCase()} ${item.desc.toLowerCase()} detox">
+          <div>
+            <div class="flavor-name">${item.name}</div>
+            <div class="flavor-desc">${item.desc}</div>
+          </div>
+          <div class="flavor-footer">
+            <span class="price-text">${formatBRL(selectedJuiceSize.price)}</span>
+            <button type="button" class="add-btn" onclick="addToCart('${item.name} (${selectedJuiceSize.size})', ${selectedJuiceSize.price}, '${item.desc}')">+ Pedir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleLimited(arr, value, max) {
+      const idx = arr.indexOf(value);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+      } else if (arr.length < max) {
+        arr.push(value);
+      }
+    }
+
+    function renderPillGroup(containerId, items, stateArr, max, onChangeCallback) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(item => {
+        const selected = stateArr.includes(item);
+        const disabled = !selected && stateArr.length >= max;
+        return `<button type="button" class="opt-pill ${selected ? "selected" : ""}" ${disabled ? "disabled" : ""} data-val="${item}">${item}</button>`;
+      }).join("");
+
+      el.querySelectorAll(".opt-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          toggleLimited(stateArr, btn.dataset.val, max);
+          onChangeCallback();
+        });
+      });
+    }
+
+    function updateSaladBuilder() {
+      document.getElementById("salad-current-label").textContent = `${selectedSaladSize.size} — ${formatBRL(selectedSaladSize.price)}`;
+      document.getElementById("count-base").textContent = `${saladState.base.length}/1 selecionada`;
+      document.getElementById("count-fruits").textContent = `${saladState.fruits.length}/3 selecionadas`;
+      document.getElementById("count-toppings").textContent = `${saladState.toppings.length}/3 selecionados`;
+      document.getElementById("count-sauces").textContent = `${saladState.sauces.length}/2 selecionados`;
+
+      renderPillGroup("salad-bases", SALAD_BASES, saladState.base, 1, updateSaladBuilder);
+      renderPillGroup("salad-fruits", SALAD_FRUITS, saladState.fruits, 3, updateSaladBuilder);
+      renderPillGroup("salad-toppings", SALAD_TOPPINGS, saladState.toppings, 3, updateSaladBuilder);
+      renderPillGroup("salad-sauces", SALAD_SAUCES, saladState.sauces, 2, updateSaladBuilder);
+
+      const parts = [];
+      if (saladState.base.length) parts.push("Base: " + saladState.base.join(", "));
+      if (saladState.fruits.length) parts.push("Frutas: " + saladState.fruits.join(", "));
+      if (saladState.toppings.length) parts.push("Acomp.: " + saladState.toppings.join(", "));
+      if (saladState.sauces.length) parts.push("Molho: " + saladState.sauces.join(", "));
+
+      document.getElementById("salad-selection-preview").textContent =
+        parts.length ? parts.join(" • ") : "Selecione a base e demais opções desejadas.";
+    }
+
+    function renderSmoothies() {
+      const container = document.getElementById("smoothies-list");
+      container.innerHTML = SMOOTHIES.map(sm => `
+        <div class="shake-card searchable-item" data-search="${sm.name.toLowerCase()} ${sm.desc.toLowerCase()} smoothie shake whey">
+          <div class="shake-top">
+            <div>
+              <div class="flavor-name">${sm.name} • Copo 500ml</div>
+              <div class="flavor-desc">${sm.desc}</div>
+            </div>
+            <span class="price-text">${formatBRL(sm.price)}</span>
+          </div>
+          <div class="shake-controls">
+            <select id="sweet-${sm.id}">
+              ${sm.sweetOpts.map(o => `<option value="${o}">${o}</option>`).join("")}
+            </select>
+            <select id="base-${sm.id}">
+              ${sm.baseOpts.map(o => `<option value="${o}">${o}</option>`).join("")}
+            </select>
+            <button type="button" class="add-btn" onclick="addSmoothieToCart('${sm.id}')">+ Adicionar Copo</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addSmoothieToCart(id) {
+      const sm = SMOOTHIES.find(x => x.id === id);
+      if (!sm) return;
+      const sweet = document.getElementById(`sweet-${id}`).value;
+      const base = document.getElementById(`base-${id}`).value;
+      addToCart(`${sm.name} (500ml)`, sm.price, `${sweet} • ${base}`);
+    }
+
+    function updateSandwichBuilder() {
+      document.getElementById("count-bread").textContent = `${sandState.bread.length}/1`;
+      document.getElementById("count-creamy").textContent = `${sandState.creamy.length}/1`;
+      document.getElementById("count-veg").textContent = `${sandState.veg.length}/3`;
+      document.getElementById("count-comp").textContent = `${sandState.comp.length}/4`;
+      document.getElementById("count-season").textContent = `${sandState.season.length}/4`;
+
+      renderPillGroup("sand-bread", SANDWICH_OPTS.bread, sandState.bread, 1, updateSandwichBuilder);
+      renderPillGroup("sand-creamy", SANDWICH_OPTS.creamy, sandState.creamy, 1, updateSandwichBuilder);
+      renderPillGroup("sand-veg", SANDWICH_OPTS.veg, sandState.veg, 3, updateSandwichBuilder);
+      renderPillGroup("sand-comp", SANDWICH_OPTS.comp, sandState.comp, 4, updateSandwichBuilder);
+      renderPillGroup("sand-season", SANDWICH_OPTS.season, sandState.season, 4, updateSandwichBuilder);
+
+      const summary = [];
+      if (sandState.bread.length) summary.push(sandState.bread.join(", "));
+      summary.push("Frango cozido e desfiado");
+      if (sandState.creamy.length) summary.push(sandState.creamy.join(", "));
+      if (sandState.veg.length) summary.push("Veg: " + sandState.veg.join(", "));
+      if (sandState.comp.length) summary.push("Comp.: " + sandState.comp.join(", "));
+      if (sandState.season.length) summary.push("Temp.: " + sandState.season.join(", "));
+
+      document.getElementById("sand-selection-preview").textContent = summary.join(" • ");
+    }
+
+    function renderOtherDrinks() {
+      const container = document.getElementById("other-drinks-list");
+      container.innerHTML = OTHER_DRINKS.map(d => `
+        <div class="flavor-card searchable-item" data-search="${d.name.toLowerCase()} bebida agua coco refrigerante">
+          <div>
+            <div class="flavor-name">${d.name}</div>
+            <div class="flavor-desc">Bebida gelada</div>
+          </div>
+          <div class="flavor-footer">
+            <span class="price-text">${formatBRL(d.price)}</span>
+            <button type="button" class="add-btn" onclick="addToCart('${d.name}', ${d.price})">+ Pedir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function buildWhatsAppMenuText() {
+      return `*FRUTTOU — SUCOS NATURAIS*
+_Sabor natural em cada escolha • Mais saúde para o seu dia!_
+WhatsApp: (98) 98339-6917
+
+*SUCOS NATURAIS TRADICIONAIS*
+• 300ml: R$ 9,90 | 500ml: R$ 14,90
+Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja
+
+*SUCOS DETOX*
+• 300ml: R$ 9,90 | 500ml: R$ 14,90
+1) Detox 1: Abacaxi, couve, gengibre e água de coco
+2) Detox 2: Couve, maçã verde, limão, gengibre e água de coco
+3) Detox 3: Cenoura, laranja e gengibre
+
+*MONTE SUA SALADA DE FRUTAS • OVERNIGHT OATS*
+• Pote 300ml: R$ 15,90 | Pote 500ml: R$ 24,90
+1. Base (escolha 1): iogurte com chia, iogurte com tapioca ou iogurte com sagu, sorvete de chocolate ou baunilha
+2. Frutas (até 3): abacaxi, manga, banana, uva roxa, morango, kiwi, melancia
+3. Acompanhamentos (até 3): castanha, semente de abóbora, amendoim, granola, coco ralado, aveia, mix de frutas secas, nozes, uva-passa
+4. Molho (até 2): mel, leite condensado ou chocolate
+
+*SMOOTHIES & SHAKES — Copo 500ml (R$ 26,90)*
+1) Frutas Vermelhas: framboesa, amora, morango, bebida vegetal, iogurte natural sem açúcar, gelo e adoçante/açúcar a gosto
+2) Mamão, Banana & Cenoura: banana e mamão congelados, cenoura fatiada, bebida vegetal gelada e mel/adoçante a gosto
+3) Abacaxi, Coco & Hortelã: abacaxi congelado, polpa de coco, hortelã fresca, iogurte natural congelado e água
+4) Banana com Whey: bananas congeladas, iogurte natural, 1 scoop de whey protein (sem sabor ou coco) e água
+5) Shake de Abacate com Whey: 1/2 abacate maduro, 1 scoop de whey (baunilha, chocolate ou neutro), 200ml de leite ou água
+
+*LANCHES SAUDÁVEIS — R$ 15,90*
+• Sanduíche Natural Artesanal
+- Pão: integral ou tradicional
+- Proteína: peito de frango cozido e desfiado
+- Cremosidade: maionese light ou requeijão cremoso
+- Vegetais: cenoura ralada, alface e tomate em fatias
+- Complementos: milho, azeitonas, uva-passa e cheiro-verde
+- Temperos: sal, pimenta, orégano, azeite e limão
+
+*OUTRAS BEBIDAS*
+• Água sem Gás: R$ 5,90
+• Água com Gás: R$ 6,90
+• Água de Coco: R$ 10,00
+• Refrigerante: R$ 7,90`;
+    }
+
+    // Troca de abas principais
+    document.querySelectorAll(".mode-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".mode-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".view-panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === `panel-${target}`);
+        });
+      });
+    });
+
+    // Filtro por categoria
+    document.querySelectorAll(".category-chips .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".category-chips .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const cat = chip.dataset.cat;
+        document.querySelectorAll(".searchable-section").forEach(sec => {
+          sec.style.display = (cat === "all" || sec.dataset.cat === cat) ? "block" : "none";
+        });
+      });
+    });
+
+    // Busca instantânea
+    document.getElementById("menu-search").addEventListener("input", e => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll(".searchable-item").forEach(el => {
+        const hay = el.dataset.search || el.textContent.toLowerCase();
+        el.style.display = !q || hay.includes(q) ? "" : "none";
+      });
+    });
+
+    // Seletor de tamanho dos sucos
+    document.querySelectorAll("#juice-size-selector .size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#juice-size-selector .size-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedJuiceSize = { size: btn.dataset.size, price: Number(btn.dataset.price) };
+        renderTraditionalJuices();
+        renderDetoxJuices();
+      });
+    });
+
+    // Seletor de tamanho da salada / overnight oats
+    document.querySelectorAll("#salad-size-selector .size-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#salad-size-selector .size-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedSaladSize = { size: btn.dataset.size, price: Number(btn.dataset.price) };
+        updateSaladBuilder();
+      });
+    });
+
+    // Adicionar Salada / Overnight Oats
+    document.getElementById("add-salad-btn").addEventListener("click", () => {
+      const details = [
+        saladState.base.length ? `Base: ${saladState.base.join(", ")}` : null,
+        saladState.fruits.length ? `Frutas: ${saladState.fruits.join(", ")}` : null,
+        saladState.toppings.length ? `Acomp.: ${saladState.toppings.join(", ")}` : null,
+        saladState.sauces.length ? `Molho: ${saladState.sauces.join(", ")}` : null
+      ].filter(Boolean).join(" | ");
+
+      addToCart(`Salada de Frutas / Overnight Oats (${selectedSaladSize.size})`, selectedSaladSize.price, details);
+    });
+
+    // Adicionar Sanduíche Natural Artesanal
+    document.getElementById("add-sandwich-btn").addEventListener("click", () => {
+      const details = [
+        sandState.bread.length ? `Pão: ${sandState.bread.join(", ")}` : null,
+        "Proteína: peito de frango cozido e desfiado",
+        sandState.creamy.length ? `Cremosidade: ${sandState.creamy.join(", ")}` : null,
+        sandState.veg.length ? `Vegetais: ${sandState.veg.join(", ")}` : null,
+        sandState.comp.length ? `Complementos: ${sandState.comp.join(", ")}` : null,
+        sandState.season.length ? `Temperos: ${sandState.season.join(", ")}` : null
+      ].filter(Boolean).join(" | ");
+
+      addToCart("Sanduíche Natural Artesanal", 15.90, details);
+    });
+
+    // Modal da sacola
+    const modal = document.getElementById("cart-modal");
+    document.getElementById("open-cart-btn").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-cart-btn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    // Enviar pedido no WhatsApp
+    document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Adicione pelo menos um item à sacola antes de enviar.");
+        return;
+      }
+      const name = document.getElementById("customer-name").value.trim() || "Cliente";
+      const mode = document.getElementById("order-mode").value;
+      const total = cart.reduce((acc, item) => acc + item.price, 0);
+
+      const lines = [
+        "*NOVO PEDIDO — FRUTTOU*",
+        `Cliente: ${name}`,
+        `Modalidade: ${mode}`,
+        "",
+        "*Itens:*"
+      ];
+
+      cart.forEach((item, i) => {
+        lines.push(`${i + 1}. ${item.title} — ${formatBRL(item.price)}`);
+        if (item.details) lines.push(`   _${item.details}_`);
+      });
+
+      lines.push("", `*Total: ${formatBRL(total)}*`);
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("
+"))}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    // Copiar texto do cardápio
+    document.getElementById("wa-menu-text").textContent = buildWhatsAppMenuText();
+    document.getElementById("copy-wa-text-btn").addEventListener("click", async () => {
+      const txt = buildWhatsAppMenuText();
+      try {
+        await navigator.clipboard.writeText(txt);
+        const btn = document.getElementById("copy-wa-text-btn");
+        const prev = btn.textContent;
+        btn.textContent = "Copiado!";
+        setTimeout(() => (btn.textContent = prev), 1800);
+      } catch {
+        alert("Selecione o texto e copie manualmente.");
+      }
+    });
+
+    // Inicialização
+    renderTraditionalJuices();
+    renderDetoxJuices();
+    updateSaladBuilder();
+    renderSmoothies();
+    updateSandwichBuilder();
+    renderOtherDrinks();
+    renderCart();
+  </script>
+</body>
+</html>
