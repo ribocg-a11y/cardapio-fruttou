@@ -194,17 +194,14 @@
       box-shadow: 0 2px 8px rgba(30, 84, 39, 0.22);
     }
 
-    .gestao-link {
-      display: block;
-      margin-top: 8px;
-      background: var(--verde);
-      color: #fff;
-      text-align: center;
-      text-decoration: none;
-      font-weight: 800;
+    #acompanhamento {
+      margin-top: 14px;
+      background: var(--verde-suave);
       border-radius: 12px;
-      padding: 12px 10px;
+      padding: 12px;
     }
+
+    #acompanhamento p { font-size: 0.9rem; margin-bottom: 8px; }
 
     .view-panel {
       display: none;
@@ -781,7 +778,6 @@
         <button type="button" class="mode-tab" data-tab="pdf">Visual / PDF</button>
         <button type="button" class="mode-tab" data-tab="texto">Texto Whats</button>
       </div>
-      <a class="gestao-link" href="gestao/">Gestão da loja</a>
     </div>
   </nav>
 
@@ -1085,12 +1081,15 @@
       <button type="button" class="send-wa-btn" id="send-whatsapp-btn">
         Enviar Pedido no WhatsApp (98) 98339-6917
       </button>
+      <div id="acompanhamento" hidden>
+        <p id="acompanhamento-texto"></p>
+        <button type="button" class="mode-tab" id="atualizar-pedido">Atualizar situação</button>
+      </div>
     </div>
   </div>
-
-  <script src="gestao/api.js"></script>
   <script>
     const WHATSAPP_NUMBER = "5598983396917";
+    const FRUTTOU_API = "https://script.google.com/macros/s/AKfycbxn9RNISbBf_Nvq3-AO98ZsyLWxtcBlP50nqVkhDijqae2hpHzM3c_k9bzVxGWAziMSAg/exec";
 
     const TRADITIONAL_JUICES = ["Abacaxi", "Acerola", "Manga", "Maracujá", "Melancia", "Laranja", "Goiaba", "Morango"];
     const DETOX_JUICES = [
@@ -1489,7 +1488,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
       const fallback = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       let url = fallback;
       try {
-        const resposta = await fetch(window.FRUTTOU_API, {
+        const resposta = await fetch(FRUTTOU_API, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
@@ -1503,10 +1502,12 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
           })
         });
         const json = await resposta.json();
-        if (!json.ok) throw new Error(json.erro || "Não consegui lançar o pedido na gestão.");
+        if (!json.ok) throw new Error(json.erro || "Não consegui lançar o pedido na loja.");
         url = json.dados.link || fallback;
+        localStorage.setItem("fruttou-pedido", json.dados.id);
+        pintarAcompanhamento({ id: json.dados.id, situacao: "Recebido pela loja", total: total, itens: cart.map(item => ({ quantidade: 1, nome: item.title })) });
       } catch (erro) {
-        alert("O WhatsApp vai abrir, mas o pedido não entrou na gestão: " + erro.message);
+        alert("O WhatsApp vai abrir, mas o pedido não entrou na loja: " + erro.message);
       }
       window.open(url, "_blank", "noopener");
     });
@@ -1526,6 +1527,31 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
       }
     });
 
+    function pintarAcompanhamento(dados) {
+      const caixa = document.getElementById("acompanhamento");
+      const texto = document.getElementById("acompanhamento-texto");
+      const itens = (dados.itens || []).map(item => `${item.quantidade}x ${item.nome}`).join(", ");
+      texto.textContent = `${dados.situacao}. ${itens ? itens + ". " : ""}${dados.total != null ? formatBRL(dados.total) + ". " : ""}A loja atualiza esta situação quando confirmar.`;
+      caixa.hidden = false;
+    }
+
+    async function atualizarPedido() {
+      const id = localStorage.getItem("fruttou-pedido");
+      if (!id) return;
+      const resposta = await fetch(FRUTTOU_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ acao: "situacaoPedido", id })
+      });
+      const json = await resposta.json();
+      if (!json.ok) throw new Error(json.erro || "Não encontrei o pedido.");
+      pintarAcompanhamento(json.dados);
+    }
+
+    document.getElementById("atualizar-pedido").addEventListener("click", () => {
+      atualizarPedido().catch(erro => alert(erro.message));
+    });
+
     // Inicialização
     renderTraditionalJuices();
     renderDetoxJuices();
@@ -1534,6 +1560,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
     updateSandwichBuilder();
     renderOtherDrinks();
     renderCart();
+    if (localStorage.getItem("fruttou-pedido")) atualizarPedido().catch(() => {});
   </script>
 </body>
 </html>
