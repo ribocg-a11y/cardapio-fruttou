@@ -194,6 +194,18 @@
       box-shadow: 0 2px 8px rgba(30, 84, 39, 0.22);
     }
 
+    .gestao-link {
+      display: block;
+      margin-top: 8px;
+      background: var(--verde);
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 12px 10px;
+    }
+
     .view-panel {
       display: none;
       padding-top: 18px;
@@ -769,6 +781,7 @@
         <button type="button" class="mode-tab" data-tab="pdf">Visual / PDF</button>
         <button type="button" class="mode-tab" data-tab="texto">Texto Whats</button>
       </div>
+      <a class="gestao-link" href="gestao/">Gestão da loja</a>
     </div>
   </nav>
 
@@ -1064,6 +1077,10 @@
           <option value="Entrega">Entrega</option>
         </select>
       </div>
+      <div class="form-group">
+        <label for="order-address">Endereço, se for entrega</label>
+        <input id="order-address" type="text" placeholder="Rua, número, bairro" />
+      </div>
 
       <button type="button" class="send-wa-btn" id="send-whatsapp-btn">
         Enviar Pedido no WhatsApp (98) 98339-6917
@@ -1071,6 +1088,7 @@
     </div>
   </div>
 
+  <script src="gestao/api.js"></script>
   <script>
     const WHATSAPP_NUMBER = "5598983396917";
 
@@ -1135,12 +1153,30 @@
       return "R$ " + Number(val).toFixed(2).replace(".", ",");
     }
 
-    function addToCart(title, price, details = "") {
+    const SUCO_ID = { "Abacaxi": "abacaxi", "Acerola": "acerola", "Manga": "manga", "Maracujá": "maracuja", "Melancia": "melancia", "Laranja": "laranja", "Goiaba": "goiaba", "Morango": "morango" };
+    const PRODUTO_ID = {
+      "Água sem Gás": "agua-sem-gas",
+      "Água com Gás": "agua-com-gas",
+      "Água de Coco": "agua-coco",
+      "Refrigerante": "refrigerante",
+      "Guaraná da Amazônia Tradicional 500ml": "guarana-amazonia",
+      "Café Coado": "cafe-coado",
+      "Misto Quente": "misto-quente"
+    };
+    const SMOOTHIE_ID = { sm1: "smoothie-tropical-manga", sm2: "smoothie-pina-fresh", sm3: "smoothie-avocado-cream", sm4: "smoothie-banana-boat" };
+
+    function tamanhoMl() {
+      return String(selectedJuiceSize.size).indexOf("500") >= 0 ? "500" : "300";
+    }
+
+    function addToCart(title, price, details = "", meta = {}) {
       cart.push({
         uid: Date.now() + Math.random().toString(36).slice(2, 7),
         title,
         price: Number(price),
-        details
+        details,
+        produtoId: meta.produtoId || "",
+        selecao: meta.selecao || []
       });
       renderCart();
     }
@@ -1189,7 +1225,7 @@
           </div>
           <div class="flavor-footer">
             <span class="price-text">${formatBRL(selectedJuiceSize.price)}</span>
-            <button type="button" class="add-btn" onclick="addToCart('Suco de ${flavor} (${selectedJuiceSize.size})', ${selectedJuiceSize.price})">+ Pedir</button>
+            <button type="button" class="add-btn" onclick="addToCart('Suco de ${flavor} (${selectedJuiceSize.size})', ${selectedJuiceSize.price}, '', { produtoId: 'suco-${SUCO_ID[flavor]}-' + tamanhoMl() })">+ Pedir</button>
           </div>
         </div>
       `).join("");
@@ -1205,7 +1241,7 @@
           </div>
           <div class="flavor-footer">
             <span class="price-text">${formatBRL(selectedJuiceSize.price)}</span>
-            <button type="button" class="add-btn" onclick="addToCart('${item.name} (${selectedJuiceSize.size})', ${selectedJuiceSize.price}, '${item.desc}')">+ Pedir</button>
+            <button type="button" class="add-btn" onclick="addToCart('${item.name} (${selectedJuiceSize.size})', ${selectedJuiceSize.price}, '${item.desc}', { produtoId: 'detox-${item.name.replace('Detox ', '')}-' + tamanhoMl() })">+ Pedir</button>
           </div>
         </div>
       `).join("");
@@ -1268,7 +1304,9 @@
       if (!sm) return;
       const extraEl = document.getElementById(`extra-${id}`);
       const extra = extraEl ? extraEl.value : "";
-      addToCart(`${sm.name} (500ml)`, sm.price, extra || sm.desc);
+      const produtoId = SMOOTHIE_ID[sm.id];
+      const selecao = extra === "Com canela" ? [produtoId + "--canela"] : [];
+      addToCart(`${sm.name} (500ml)`, sm.price, extra || sm.desc, { produtoId, selecao });
     }
 
     function updateSandwichBuilder() {
@@ -1288,7 +1326,7 @@
           </div>
           <div class="flavor-footer">
             <span class="price-text">${formatBRL(d.price)}</span>
-            <button type="button" class="add-btn" onclick="addToCart('${d.name}', ${d.price})">+ Pedir</button>
+            <button type="button" class="add-btn" onclick="addToCart('${d.name}', ${d.price}, '', { produtoId: '${PRODUTO_ID[d.name] || ""}' })">+ Pedir</button>
           </div>
         </div>
       `).join("");
@@ -1394,7 +1432,11 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         alert("Escolha a cobertura: mel, leite condensado ou chocolate.");
         return;
       }
-      addToCart("Overnight Oats", 24.90, `Cobertura: ${oatsState.cobertura.join(", ")} • iogurte com chia, banana, manga, uva, granola, aveia e semente de abóbora`);
+      const coberturas = { "Mel": "overnight-oats--mel", "Leite condensado": "overnight-oats--leite-condensado", "Chocolate": "overnight-oats--chocolate" };
+      addToCart("Overnight Oats", 24.90, `Cobertura: ${oatsState.cobertura.join(", ")} • iogurte com chia, banana, manga, uva, granola, aveia e semente de abóbora`, {
+        produtoId: "overnight-oats",
+        selecao: oatsState.cobertura.map(nome => coberturas[nome]).filter(Boolean)
+      });
     });
 
     document.getElementById("add-sandwich-btn").addEventListener("click", () => {
@@ -1402,7 +1444,11 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         alert("Escolha o pão integral ou tradicional.");
         return;
       }
-      addToCart("Sanduíche Natural Artesanal", 15.90, `${sandState.bread.join(", ")} • requeijão light, frango desfiado, cenoura, milho, alface e tomate`);
+      const paes = { "Pão integral": "sanduiche--integral", "Pão tradicional": "sanduiche--tradicional" };
+      addToCart("Sanduíche Natural Artesanal", 15.90, `${sandState.bread.join(", ")} • requeijão light, frango desfiado, cenoura, milho, alface e tomate`, {
+        produtoId: "sanduiche",
+        selecao: sandState.bread.map(nome => paes[nome]).filter(Boolean)
+      });
     });
 
     // Modal da sacola
@@ -1414,30 +1460,54 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
     });
 
     // Enviar pedido no WhatsApp
-    document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+    document.getElementById("send-whatsapp-btn").addEventListener("click", async () => {
       if (cart.length === 0) {
         alert("Adicione pelo menos um item à sacola antes de enviar.");
         return;
       }
-      const name = document.getElementById("customer-name").value.trim() || "Cliente";
+      const name = document.getElementById("customer-name").value.trim();
+      if (!name) {
+        alert("Diga o nome de quem está pedindo.");
+        return;
+      }
       const mode = document.getElementById("order-mode").value;
+      const entrega = mode === "Entrega" ? "entrega" : "retirada";
+      const endereco = document.getElementById("order-address").value.trim();
+      if (entrega === "entrega" && !endereco) {
+        alert("Para entrega, informe o endereço.");
+        return;
+      }
       const total = cart.reduce((acc, item) => acc + item.price, 0);
-
-      const lines = [
-        "*NOVO PEDIDO — FRUTTOU*",
-        `Cliente: ${name}`,
-        `Modalidade: ${mode}`,
-        "",
-        "*Itens:*"
-      ];
-
+      const lines = ["*NOVO PEDIDO — FRUTTOU*", `Cliente: ${name}`, `Modalidade: ${mode}`];
+      if (endereco) lines.push(`Endereço: ${endereco}`);
+      lines.push("", "*Itens:*");
       cart.forEach((item, i) => {
         lines.push(`${i + 1}. ${item.title} — ${formatBRL(item.price)}`);
         if (item.details) lines.push(`   _${item.details}_`);
       });
-
       lines.push("", `*Total: ${formatBRL(total)}*`);
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      const fallback = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      let url = fallback;
+      try {
+        const resposta = await fetch(window.FRUTTOU_API, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            acao: "criarPedido",
+            cliente: name,
+            telefone: "",
+            entrega,
+            endereco,
+            observacao: "",
+            itens: cart.map(item => ({ produtoId: item.produtoId, quantidade: 1, selecao: item.selecao || [] }))
+          })
+        });
+        const json = await resposta.json();
+        if (!json.ok) throw new Error(json.erro || "Não consegui lançar o pedido na gestão.");
+        url = json.dados.link || fallback;
+      } catch (erro) {
+        alert("O WhatsApp vai abrir, mas o pedido não entrou na gestão: " + erro.message);
+      }
       window.open(url, "_blank", "noopener");
     });
 

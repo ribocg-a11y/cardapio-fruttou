@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1c7a38" />
+  <title>Gestão — Fruttou</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root { --creme:#f6f1e6; --verde:#1c7a38; --verde-escuro:#145c2a; --carvao:#3a3a3a; --laranja:#e36b12; --papel:#fffdf8; --borda:#eadfcd; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:"Segoe UI", sans-serif; background:var(--creme); color:var(--carvao); padding-bottom:92px; }
+    header, main { padding:16px; }
+    a { color:var(--verde); font-weight:700; }
+    h1 { margin:8px 0; color:var(--verde-escuro); font-size:1.7rem; }
+    .card { background:var(--papel); border:1px solid var(--borda); border-radius:18px; padding:14px; margin:10px 0; }
+    button, input, select { font:inherit; }
+    button { border:0; border-radius:999px; padding:10px 14px; font-weight:800; cursor:pointer; }
+    .verde { background:var(--verde); color:#fff; }
+    .laranja { background:var(--laranja); color:#fff; }
+    .fantasma { background:#efe4cf; color:var(--carvao); }
+    input, select { width:100%; border:1px solid var(--borda); border-radius:12px; padding:10px; margin:6px 0; background:#fff; }
+    nav { position:fixed; left:0; right:0; bottom:0; display:flex; gap:6px; overflow:auto; background:var(--papel); border-top:1px solid var(--borda); padding:10px; }
+    nav button { white-space:nowrap; }
+    nav button.ativo { background:var(--verde); color:#fff; }
+    .erro { background:#fde8e6; color:#a33b32; padding:10px 12px; border-radius:12px; }
+    .ok { background:#e7f6ec; color:var(--verde-escuro); padding:10px 12px; border-radius:12px; }
+    .linha { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid #f0e6d6; }
+    .aviso { color:#8a5a00; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../">← Cardápio</a>
+    <h1>Gestão da loja</h1>
+    <p id="loja"></p>
+  </header>
+  <main>
+    <section id="acesso">
+      <div class="card">
+        <p>Entre com o acesso da loja para vender, ver pedidos, estoque, compras e perdas.</p>
+        <input id="senha" type="password" placeholder="Acesso da gestão" />
+        <button class="verde" id="entrar">Entrar</button>
+        <p id="erro-acesso" class="erro" hidden></p>
+      </div>
+    </section>
+    <section id="conteudo" hidden>
+      <p id="mensagem"></p>
+      <div id="tela"></div>
+    </section>
+  </main>
+  <nav id="menu" hidden></nav>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  </script>
+  <script src="api.js"></script>
+  <script>
+    const ABAS = ["Painel", "Vendas", "Pedidos", "Estoque", "Compras", "Perdas"];
+    let aba = "Painel";
+    let catalogo = { produtos: [], opcoes: [] };
+    const reais = valor => Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const acesso = () => localStorage.getItem("fruttou-acesso") || "";
+
+    async function api(acao, extra) {
+      const resposta = await fetch(window.FRUTTOU_API, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(Object.assign({ acao, acesso: acesso() }, extra || {}))
+      });
+      const json = await resposta.json();
+      if (!json.ok) throw new Error(json.erro || "Falha na gestão.");
+      return json.dados;
+    }
+
+    function msg(texto, erro) {
+      const alvo = document.getElementById("mensagem");
+      alvo.className = erro ? "erro" : "ok";
+      alvo.hidden = !texto;
+      alvo.textContent = texto || "";
+    }
+
+    function grupos(produtoId) {
+      const lista = catalogo.opcoes.filter(item => item.produtoId === produtoId).sort((a, b) => a.ordem - b.ordem);
+      const mapa = new Map();
+      lista.forEach(item => {
+        if (!mapa.has(item.grupo)) mapa.set(item.grupo, []);
+        mapa.get(item.grupo).push(item);
+      });
+      return [...mapa.entries()];
+    }
+
+    async function mostrar() {
+      msg("");
+      const tela = document.getElementById("tela");
+      tela.innerHTML = "Carregando…";
+      try {
+        if (aba === "Painel") tela.innerHTML = htmlPainel(await api("painel"));
+        else if (aba === "Vendas") tela.innerHTML = htmlVendas(await api("vendas"));
+        else if (aba === "Pedidos") tela.innerHTML = htmlPedidos(await api("pedidos"));
+        else if (aba === "Estoque") tela.innerHTML = htmlEstoque(await api("estoque"));
+        else if (aba === "Compras") tela.innerHTML = htmlCompras(await api("compras"));
+        else tela.innerHTML = htmlPerdas(await api("perdas"));
+        ligar();
+      } catch (erro) {
+        if (/não confere/i.test(erro.message)) sair();
+        tela.innerHTML = "";
+        msg(erro.message, true);
+      }
+    }
+
+    function htmlPainel(dados) {
+      const abertos = dados.abertos.map(pedido => `<div class="linha"><span>${pedido.hora} · ${pedido.cliente}</span><strong>${reais(pedido.total)}</strong></div>`).join("") || "<p>Nenhum pedido em aberto.</p>";
+      const alertas = dados.alertas.map(item => `<p class="aviso">${item.texto}</p>`).join("") || "<p>Estoque dentro da semana.</p>";
+      const comprar = dados.comprar.map(item => `<div class="linha"><span>${item.nome}</span><strong>Comprar ${item.comprar} ${item.unidade}</strong></div>`).join("") || "<p>Nada para comprar agora.</p>";
+      return `<div class="card"><strong>Hoje</strong><p>${dados.qtdDia} vendas · ${reais(dados.totalDia)}</p><p>Semana ${reais(dados.totalSemana)} · perdas ${reais(dados.perdasSemana)}</p><p>${dados.abertosTotal} pedidos em aberto · ${dados.alertasTotal} alertas</p></div><div class="card"><h2>Pedidos</h2>${abertos}</div><div class="card"><h2>Estoque</h2>${alertas}</div><div class="card"><h2>Comprar</h2>${comprar}</div>`;
+    }
+
+    function htmlVendas(vendas) {
+      const secoes = [
+        ["Sucos", id => id.startsWith("suco-")],
+        ["Detox", id => id.startsWith("detox-")],
+        ["Overnight", id => id === "overnight-oats"],
+        ["Smoothies", id => id.startsWith("smoothie-")],
+        ["Sanduíche", id => id === "sanduiche"],
+        ["Bebidas e café", id => !id.startsWith("suco-") && !id.startsWith("detox-") && !id.startsWith("smoothie-") && id !== "overnight-oats" && id !== "sanduiche"]
+      ];
+      const blocos = secoes.map(([titulo, filtro]) => {
+        const itens = catalogo.produtos.filter(produto => filtro(produto.id));
+        if (!itens.length) return "";
+        return `<div class="card"><h2>${titulo}</h2>${itens.map(produto => `<div class="linha"><div><strong>${produto.nome}</strong><div>${reais(produto.preco)}</div>${produto.tipo === "montavel" ? grupos(produto.id).map(([grupo, opcoes]) => `<div>${grupo}<br>${opcoes.map(opcao => `<label><input type="checkbox" data-opcao="${opcao.id}" data-produto="${produto.id}"> ${opcao.nome}</label>`).join("<br>")}</div>`).join("") : ""}</div><button class="laranja" data-vender="${produto.id}">Lançar</button></div>`).join("")}</div>`;
+      }).join("");
+      const lista = vendas.map(({ venda, itens }) => `<div class="linha"><span>${venda.hora} · ${venda.cliente || "Balcão"} · ${itens.map(item => item.quantidade + "x " + item.nome).join(", ")}</span><strong>${reais(venda.total)}</strong></div>`).join("") || "<p>Nenhuma venda hoje.</p>";
+      return `<div class="card"><input id="cliente-venda" placeholder="Nome do cliente, se houver"><input id="obs-venda" placeholder="Observação"></div>${blocos}<div class="card"><h2>Já lançadas hoje</h2>${lista}</div>`;
+    }
+
+    function htmlPedidos(lista) {
+      if (!lista.length) return `<div class="card">Nenhum pedido ainda.</div>`;
+      return lista.map(({ pedido, itens, link }) => `<div class="card"><strong>${pedido.hora} · ${pedido.cliente}</strong><p>${pedido.status} · ${pedido.entrega}${pedido.endereco ? " · " + pedido.endereco : ""}</p><p>${itens.map(item => item.quantidade + "x " + item.nome + (item.detalhe ? " (" + item.detalhe + ")" : "")).join(" · ")}</p><p><strong>${reais(pedido.total)}</strong></p>${pedido.status === "recebido" ? `<button class="verde" data-confirmar="${pedido.id}">Confirmar</button> <button class="fantasma" data-recusar="${pedido.id}">Recusar</button> ` : ""}<a href="${link}" target="_blank" rel="noopener">WhatsApp</a></div>`).join("");
+    }
+
+    function htmlEstoque(dados) {
+      const alertas = dados.alertas.map(item => `<p class="aviso">${item.texto}</p>`).join("") || "<p>Sem alerta agora.</p>";
+      const linhas = dados.insumos.map(item => `<div class="linha"><div><strong>${item.nome}</strong><div>${item.estoque} ${item.unidade} · mín ${item.minimo} · máx ${item.maximo}</div></div></div>`).join("");
+      return `<div class="card">${alertas}</div><div class="card">${linhas}</div>`;
+    }
+
+    function htmlCompras(dados) {
+      const lista = dados.lista.map(item => `<div class="linha"><div><strong>${item.nome}</strong><div>${item.motivo}</div><div>Estoque ${item.estoque} ${item.unidade} · comprar ${item.comprar}</div></div><button class="laranja" data-comprar="${item.insumoId}" data-qtd="${item.comprar}">Recebi</button></div>`).join("") || "<p>Nada para comprar nesta semana.</p>";
+      return `<div class="card"><p>Semana ${dados.semana}. A compra cobre o mínimo ou o ritmo de venda, o que for maior.</p><button class="verde" id="gravar-lista">Guardar lista da semana</button></div><div class="card">${lista}</div>`;
+    }
+
+    function htmlPerdas(dados) {
+      const opcoes = dados.insumos.map(item => `<option value="${item.id}">${item.nome}</option>`).join("");
+      const motivos = [["validade", "Validade"], ["preparo", "Preparo"], ["manipulacao", "Manipulação"], ["queda", "Queda"], ["brinde", "Brinde"], ["outro", "Outro"]].map(([id, nome]) => `<option value="${id}">${nome}</option>`).join("");
+      const percentual = dados.vendasSemana > 0 ? Math.round((dados.totalSemana / dados.vendasSemana) * 100) : 0;
+      const linhas = dados.perdas.map(item => `<div class="linha"><span>${item.data} ${item.hora} · ${item.nome} · ${item.motivo}</span><strong>${reais(item.valor)}</strong></div>`).join("") || "<p>Nenhuma perda lançada.</p>";
+      return `<div class="card"><p>Perdas da semana ${reais(dados.totalSemana)} · vendas ${reais(dados.vendasSemana)} · ${percentual}%</p><select id="perda-insumo">${opcoes}</select><input id="perda-qtd" type="number" min="0" step="0.01" placeholder="Quantidade"><select id="perda-motivo">${motivos}</select><input id="perda-obs" placeholder="Observação"><button class="laranja" id="lancar-perda">Lançar perda</button></div><div class="card">${linhas}</div>`;
+    }
+
+    function ligar() {
+      document.querySelectorAll("[data-vender]").forEach(botao => botao.onclick = async () => {
+        const produtoId = botao.dataset.vender;
+        const selecao = [...document.querySelectorAll(`input[data-produto="${produtoId}"]:checked`)].map(item => item.dataset.opcao);
+        try {
+          const venda = await api("lancarVenda", { cliente: document.getElementById("cliente-venda").value, observacao: document.getElementById("obs-venda").value, itens: [{ produtoId, quantidade: 1, selecao }] });
+          msg("Venda lançada. " + reais(venda.total));
+          mostrar();
+        } catch (erro) { msg(erro.message, true); }
+      });
+      document.querySelectorAll("[data-confirmar]").forEach(botao => botao.onclick = async () => {
+        try { await api("confirmarPedido", { id: botao.dataset.confirmar }); msg("Pedido confirmado e estoque baixado."); mostrar(); } catch (erro) { msg(erro.message, true); }
+      });
+      document.querySelectorAll("[data-recusar]").forEach(botao => botao.onclick = async () => {
+        try { await api("recusarPedido", { id: botao.dataset.recusar }); msg("Pedido recusado."); mostrar(); } catch (erro) { msg(erro.message, true); }
+      });
+      document.querySelectorAll("[data-comprar]").forEach(botao => botao.onclick = async () => {
+        try { await api("registrarCompra", { insumoId: botao.dataset.comprar, quantidade: Number(botao.dataset.qtd), custo: 0, observacao: "Recebido pela lista da semana" }); msg("Compra lançada no estoque."); mostrar(); } catch (erro) { msg(erro.message, true); }
+      });
+      const gravar = document.getElementById("gravar-lista");
+      if (gravar) gravar.onclick = async () => { try { const resposta = await api("gravarLista"); msg("Lista " + resposta.semana + " guardada."); } catch (erro) { msg(erro.message, true); } };
+      const perda = document.getElementById("lancar-perda");
+      if (perda) perda.onclick = async () => {
+        try {
+          await api("registrarPerda", { insumoId: document.getElementById("perda-insumo").value, quantidade: Number(document.getElementById("perda-qtd").value), motivo: document.getElementById("perda-motivo").value, observacao: document.getElementById("perda-obs").value });
+          msg("Perda lançada.");
+          mostrar();
+        } catch (erro) { msg(erro.message, true); }
+      };
+    }
+
+    function menu() {
+      const nav = document.getElementById("menu");
+      nav.hidden = false;
+      nav.innerHTML = ABAS.map(nome => `<button class="${nome === aba ? "ativo" : "fantasma"}" data-aba="${nome}">${nome}</button>`).join("");
+      nav.querySelectorAll("button").forEach(botao => botao.onclick = () => { aba = botao.dataset.aba; menu(); mostrar(); });
+    }
+
+    async function entrar() {
+      document.getElementById("acesso").hidden = true;
+      document.getElementById("conteudo").hidden = false;
+      catalogo = await api("catalogo");
+      menu();
+      mostrar();
+    }
+
+    function sair() {
+      localStorage.removeItem("fruttou-acesso");
+      document.getElementById("acesso").hidden = false;
+      document.getElementById("conteudo").hidden = true;
+      document.getElementById("menu").hidden = true;
+    }
+
+    document.getElementById("entrar").onclick = async () => {
+      const senha = document.getElementById("senha").value.trim();
+      localStorage.setItem("fruttou-acesso", senha);
+      const erro = document.getElementById("erro-acesso");
+      try { await entrar(); erro.hidden = true; }
+      catch (falha) { sair(); erro.hidden = false; erro.textContent = falha.message; }
+    };
+
+    api("loja").then(loja => { document.getElementById("loja").textContent = loja.nome + " · WhatsApp " + loja.whatsappExibicao; }).catch(() => {});
+    if (acesso()) entrar().catch(sair);
+  </script>
+</body>
+</html>

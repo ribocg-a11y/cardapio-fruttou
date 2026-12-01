@@ -1,0 +1,10 @@
+{
+  "name": "Fruttou Gestão",
+  "short_name": "Fruttou",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e6",
+  "theme_color": "#1c7a38",
+  "lang": "pt-BR"
+}
