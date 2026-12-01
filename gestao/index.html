@@ -66,8 +66,15 @@
     .lancar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
     .lancar input { width:120px; margin:0; }
     .chip { display:inline-block; border-radius:999px; padding:3px 8px; font-size:.75rem; font-weight:700; background:var(--ouro-suave); }
-    .chip.confirmado { background:var(--verde-suave); color:var(--verde); }
+    .chip.confirmado { background:#e7f0ff; color:#1d4e89; }
     .chip.recusado { background:#fde8e6; color:#a33b32; }
+    .chip.pronto, .chip.entregue { background:var(--verde-suave); color:var(--verde); }
+    .passos { display:flex; gap:6px; margin:8px 0 12px; }
+    .passos span { flex:1; text-align:center; font-size:.72rem; font-weight:700; padding:6px 4px; border-radius:999px; background:#efe6d4; color:var(--cinza); }
+    .passos span.feito { background:var(--verde); color:#fff; }
+    .passos span.agora { background:var(--ouro); color:#3a2a00; }
+    .alerta { position:fixed; inset:0; background:rgba(30,84,39,.55); z-index:20; display:grid; place-items:center; padding:16px; }
+    .alerta .card { width:min(460px, 100%); border:3px solid var(--laranja); }
     nav { background:var(--papel); }
     nav button { background:transparent; color:var(--cinza); border-radius:14px; }
     nav button.ativo { background:var(--verde); color:#fff; }
@@ -122,6 +129,15 @@
           <div id="tela"></div>
         </section>
       </main>
+    </div>
+  </div>
+  <div id="alerta" class="alerta" hidden>
+    <div class="card">
+      <h2>Pedido novo do cardápio</h2>
+      <p id="alerta-texto"></p>
+      <div class="passos"><span class="agora">Recebido</span><span>Aceito</span><span>Pronto</span></div>
+      <button class="verde" id="alerta-aceitar">Aceitar</button>
+      <button class="fantasma" id="alerta-recusar">Recusar</button>
     </div>
   </div>
   <script>
@@ -227,10 +243,25 @@
       return `<div class="faixa laranja"><strong>Vender no balcão</strong><p>Escolha o item e lance. A venda baixa a receita no estoque na hora.</p></div><div class="card"><input id="cliente-venda" placeholder="Nome do cliente, se houver"><input id="obs-venda" placeholder="Observação"></div>${blocos}<div class="card"><h2>Já lançadas hoje</h2>${lista}</div>`;
     }
 
+    function passosPedido(pedido) {
+      if (pedido.status === "recusado") return `<p><span class="chip recusado">Recusado</span></p>`;
+      const aceito = pedido.status === "confirmado" || pedido.status === "pronto" || pedido.status === "entregue";
+      const fim = pedido.status === "pronto" || pedido.status === "entregue";
+      const ultimo = pedido.entrega === "entrega" ? "Entregue" : "Pronto";
+      return `<div class="passos"><span class="feito">Recebido</span><span class="${aceito ? "feito" : "agora"}">Aceito</span><span class="${fim ? "feito" : aceito ? "agora" : ""}">${ultimo}</span></div>`;
+    }
+
+    function botoesPedido(pedido) {
+      if (pedido.status === "recebido") return `<button class="verde" data-confirmar="${esc(pedido.id)}">Aceitar</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> `;
+      if (pedido.status === "confirmado" && pedido.entrega === "entrega") return `<button class="laranja" data-concluir="${esc(pedido.id)}">Concluir entrega</button> `;
+      if (pedido.status === "confirmado") return `<button class="laranja" data-concluir="${esc(pedido.id)}">Pronto para retirada</button> `;
+      return "";
+    }
+
     function htmlPedidos(lista) {
-      const faixa = `<div class="faixa ouro"><strong>Pedidos do cardápio</strong><p>Confirmar aceita o pedido e baixa o estoque. Recusar devolve o pedido e não mexe no estoque.</p></div>`;
+      const faixa = `<div class="faixa ouro"><strong>Pedidos do cardápio</strong><p>Aceitar baixa o estoque. Depois, marque pronto para retirada ou conclua a entrega. Essa segunda etapa não baixa o estoque de novo. Recusar devolve o pedido e não mexe no estoque.</p></div>`;
       if (!lista.length) return `${faixa}<div class="card">Nenhum pedido chegou do cardápio ainda.</div>`;
-      return faixa + `<div class="mosaico">${lista.map(({ pedido, itens, link }) => `<article class="card"><strong>${esc(pedido.hora)} · ${esc(pedido.cliente)}</strong><p><span class="chip ${esc(pedido.status)}">${esc(pedido.status)}</span> ${esc(pedido.entrega)}${pedido.endereco ? " · " + esc(pedido.endereco) : ""}</p><p>${esc(itens.map(item => item.quantidade + "x " + item.nome + (item.detalhe ? " (" + item.detalhe + ")" : "")).join(" · "))}</p><p class="numero">${reais(pedido.total)}</p>${pedido.status === "recebido" ? `<button class="verde" data-confirmar="${esc(pedido.id)}">Confirmar</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> ` : ""}<a href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a></article>`).join("")}</div>`;
+      return faixa + `<div class="mosaico">${lista.map(({ pedido, itens, link }) => `<article class="card"><strong>${esc(pedido.hora)} · ${esc(pedido.cliente)}</strong><p><span class="chip ${esc(pedido.status)}">${esc(pedido.status)}</span> ${esc(pedido.entrega === "entrega" ? "Entrega" : "Retirada")}${pedido.endereco ? " · " + esc(pedido.endereco) : ""}</p>${passosPedido(pedido)}<p>${esc(itens.map(item => item.quantidade + "x " + item.nome + (item.detalhe ? " (" + item.detalhe + ")" : "")).join(" · "))}</p><p class="numero">${reais(pedido.total)}</p>${botoesPedido(pedido)}<a href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a></article>`).join("")}</div>`;
     }
 
     function htmlEstoque(dados) {
@@ -313,12 +344,9 @@
           mostrar();
         } catch (erro) { msg(erro.message, true); }
       });
-      document.querySelectorAll("[data-confirmar]").forEach(botao => botao.onclick = async () => {
-        try { await api("confirmarPedido", { id: botao.dataset.confirmar }); msg("Pedido confirmado e estoque baixado."); mostrar(); } catch (erro) { msg(erro.message, true); }
-      });
-      document.querySelectorAll("[data-recusar]").forEach(botao => botao.onclick = async () => {
-        try { await api("recusarPedido", { id: botao.dataset.recusar }); msg("Pedido recusado."); mostrar(); } catch (erro) { msg(erro.message, true); }
-      });
+      document.querySelectorAll("[data-confirmar]").forEach(botao => botao.onclick = () => aceitarPedido(botao.dataset.confirmar));
+      document.querySelectorAll("[data-recusar]").forEach(botao => botao.onclick = () => recusarPedido(botao.dataset.recusar));
+      document.querySelectorAll("[data-concluir]").forEach(botao => botao.onclick = () => concluirPedido(botao.dataset.concluir));
       document.querySelectorAll("[data-comprar]").forEach(botao => botao.onclick = async () => {
         try { await api("registrarCompra", { insumoId: botao.dataset.comprar, quantidade: Number(botao.dataset.qtd), custo: 0, observacao: "Recebido pela lista da semana" }); msg("Compra lançada no estoque."); mostrar(); } catch (erro) { msg(erro.message, true); }
       });
@@ -342,6 +370,71 @@
       nav.querySelectorAll("button").forEach(botao => botao.onclick = () => { aba = botao.dataset.aba; menu(); mostrar(); });
     }
 
+    let alertaId = "";
+    let audioCtx;
+    function prepararSom() {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function bip() {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const ganho = audioCtx.createGain();
+      osc.frequency.value = 880;
+      ganho.gain.value = 0.08;
+      osc.connect(ganho);
+      ganho.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.18);
+    }
+    function fecharAlerta() {
+      alertaId = "";
+      document.getElementById("alerta").hidden = true;
+    }
+    function abrirAlerta(item) {
+      const pedido = item.pedido;
+      const itens = item.itens.map(atual => atual.quantidade + "x " + atual.nome).join(", ");
+      alertaId = pedido.id;
+      document.getElementById("alerta-texto").textContent = `${pedido.hora} · ${pedido.cliente} · ${pedido.entrega === "entrega" ? "Entrega" : "Retirada"}${pedido.endereco ? " · " + pedido.endereco : ""} · ${itens} · ${reais(pedido.total)}`;
+      document.getElementById("alerta").hidden = false;
+    }
+    async function aceitarPedido(id) {
+      try {
+        await api("confirmarPedido", { id });
+        if (alertaId === id) fecharAlerta();
+        msg("Pedido aceito e estoque baixado.");
+        mostrar();
+        vigiar();
+      } catch (erro) { msg(erro.message, true); }
+    }
+    async function recusarPedido(id) {
+      try {
+        await api("recusarPedido", { id });
+        if (alertaId === id) fecharAlerta();
+        msg("Pedido recusado.");
+        mostrar();
+        vigiar();
+      } catch (erro) { msg(erro.message, true); }
+    }
+    async function concluirPedido(id) {
+      try {
+        const resposta = await api("concluirPedido", { id });
+        msg(resposta.status === "entregue" ? "Entrega concluída." : "Pedido pronto para retirada.");
+        mostrar();
+      } catch (erro) { msg(erro.message, true); }
+    }
+    async function vigiar() {
+      if (!acesso()) return;
+      try {
+        const lista = await api("pedidos");
+        const novos = lista.filter(item => item.pedido.status === "recebido");
+        if (!novos.length) { fecharAlerta(); return; }
+        abrirAlerta(novos.find(item => item.pedido.id === alertaId) || novos[0]);
+      } catch (erro) { /* a próxima passada tenta de novo */ }
+    }
+
     async function entrar() {
       document.getElementById("erro-acesso").hidden = true;
       document.getElementById("acesso").hidden = true;
@@ -349,9 +442,11 @@
       catalogo = await api("catalogo");
       menu();
       await mostrar();
+      vigiar();
     }
 
     function sair(texto) {
+      fecharAlerta();
       localStorage.removeItem("fruttou-acesso");
       document.getElementById("acesso").hidden = false;
       document.getElementById("conteudo").hidden = true;
@@ -362,7 +457,19 @@
       erro.textContent = texto || "";
     }
 
+    document.addEventListener("pointerdown", prepararSom, { once: true });
+    document.getElementById("alerta-aceitar").onclick = () => { if (alertaId) aceitarPedido(alertaId); };
+    document.getElementById("alerta-recusar").onclick = () => { if (alertaId) recusarPedido(alertaId); };
+    setInterval(() => {
+      const aviso = document.getElementById("alerta");
+      if (!aviso || aviso.hidden) return;
+      bip();
+      if (navigator.vibrate) navigator.vibrate([180, 80, 180]);
+    }, 1200);
+    setInterval(vigiar, 7000);
+
     document.getElementById("entrar").onclick = async () => {
+      prepararSom();
       const senha = document.getElementById("senha").value.trim();
       if (!senha) return sair("Digite o código da loja.");
       localStorage.setItem("fruttou-acesso", senha);

@@ -1056,6 +1056,10 @@
         <p style="font-size: 0.86rem; color: var(--cinza); padding: 14px 0;">Sua sacola está vazia.</p>
       </div>
 
+      <div id="cart-fee" hidden style="display: flex; justify-content: space-between; font-size: 0.88rem; padding-top: 12px;">
+        <span>Taxa de entrega</span>
+        <span>R$ 20,00</span>
+      </div>
       <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1rem; padding-top: 12px; border-top: 2px solid var(--creme);">
         <span>Total</span>
         <span id="cart-total-price" style="color: var(--terracota);">R$ 0,00</span>
@@ -1089,6 +1093,7 @@
   </div>
   <script>
     const WHATSAPP_NUMBER = "5598983396917";
+    const TAXA_ENTREGA = 20;
     const FRUTTOU_API = "https://script.google.com/macros/s/AKfycbxn9RNISbBf_Nvq3-AO98ZsyLWxtcBlP50nqVkhDijqae2hpHzM3c_k9bzVxGWAziMSAg/exec";
 
     const TRADITIONAL_JUICES = ["Abacaxi", "Acerola", "Manga", "Maracujá", "Melancia", "Laranja", "Goiaba", "Morango"];
@@ -1185,15 +1190,31 @@
       renderCart();
     }
 
+    function entregaEscolhida() {
+      const modo = document.getElementById("order-mode");
+      return modo && modo.value === "Entrega";
+    }
+
+    function totalSacola() {
+      const itens = cart.reduce((acc, item) => acc + item.price, 0);
+      return itens + (entregaEscolhida() && cart.length ? TAXA_ENTREGA : 0);
+    }
+
     function renderCart() {
       const summaryEl = document.getElementById("cart-summary-text");
       const listEl = document.getElementById("cart-items-container");
       const totalEl = document.getElementById("cart-total-price");
+      const taxaEl = document.getElementById("cart-fee");
 
-      const total = cart.reduce((acc, item) => acc + item.price, 0);
+      const total = totalSacola();
       const countLabel = cart.length === 1 ? "1 item" : `${cart.length} itens`;
       summaryEl.textContent = `${countLabel} • ${formatBRL(total)}`;
       totalEl.textContent = formatBRL(total);
+      if (taxaEl) {
+        const mostraTaxa = entregaEscolhida() && cart.length > 0;
+        taxaEl.hidden = !mostraTaxa;
+        taxaEl.style.display = mostraTaxa ? "flex" : "none";
+      }
 
       if (cart.length === 0) {
         listEl.innerHTML = '<p style="font-size: 0.86rem; color: var(--cinza); padding: 14px 0;">Sua sacola está vazia.</p>';
@@ -1452,6 +1473,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
 
     // Modal da sacola
     const modal = document.getElementById("cart-modal");
+    document.getElementById("order-mode").addEventListener("change", renderCart);
     document.getElementById("open-cart-btn").addEventListener("click", () => modal.classList.add("open"));
     document.getElementById("close-cart-btn").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", e => {
@@ -1476,7 +1498,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         alert("Para entrega, informe o endereço.");
         return;
       }
-      const total = cart.reduce((acc, item) => acc + item.price, 0);
+      const total = totalSacola();
       const lines = ["*NOVO PEDIDO — FRUTTOU*", `Cliente: ${name}`, `Modalidade: ${mode}`];
       if (endereco) lines.push(`Endereço: ${endereco}`);
       lines.push("", "*Itens:*");
@@ -1484,6 +1506,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         lines.push(`${i + 1}. ${item.title} — ${formatBRL(item.price)}`);
         if (item.details) lines.push(`   _${item.details}_`);
       });
+      if (entrega === "entrega") lines.push("", "Taxa de entrega: R$ 20,00");
       lines.push("", `*Total: ${formatBRL(total)}*`);
       const fallback = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       let url = fallback;
@@ -1505,7 +1528,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         if (!json.ok) throw new Error(json.erro || "Não consegui lançar o pedido na loja.");
         url = json.dados.link || fallback;
         localStorage.setItem("fruttou-pedido", json.dados.id);
-        pintarAcompanhamento({ id: json.dados.id, situacao: "Recebido pela loja", total: total, itens: cart.map(item => ({ quantidade: 1, nome: item.title })) });
+        pintarAcompanhamento({ id: json.dados.id, status: "recebido", situacao: "Recebido pela loja", entrega, total: json.dados.total, itens: cart.map(item => ({ quantidade: 1, nome: item.title })) });
       } catch (erro) {
         alert("O WhatsApp vai abrir, mas o pedido não entrou na loja: " + erro.message);
       }
@@ -1531,7 +1554,14 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
       const caixa = document.getElementById("acompanhamento");
       const texto = document.getElementById("acompanhamento-texto");
       const itens = (dados.itens || []).map(item => `${item.quantidade}x ${item.nome}`).join(", ");
-      texto.textContent = `${dados.situacao}. ${itens ? itens + ". " : ""}${dados.total != null ? formatBRL(dados.total) + ". " : ""}A loja atualiza esta situação quando confirmar.`;
+      const complemento = {
+        recebido: "A loja ainda vai aceitar.",
+        confirmado: dados.entrega === "entrega" ? "A loja aceitou e vai entregar." : "A loja aceitou e está preparando.",
+        pronto: "Seu pedido está pronto para retirada.",
+        entregue: "A entrega foi concluída.",
+        recusado: "A loja recusou este pedido."
+      }[dados.status] || "A loja atualiza esta situação.";
+      texto.textContent = `${dados.situacao}. ${itens ? itens + ". " : ""}${dados.total != null ? formatBRL(dados.total) + ". " : ""}${complemento}`;
       caixa.hidden = false;
     }
 
