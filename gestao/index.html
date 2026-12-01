@@ -68,6 +68,7 @@
     .chip { display:inline-block; border-radius:999px; padding:3px 8px; font-size:.75rem; font-weight:700; background:var(--ouro-suave); }
     .chip.confirmado { background:#e7f0ff; color:#1d4e89; }
     .chip.recusado { background:#fde8e6; color:#a33b32; }
+    .chip.pago { background:#e7f0ff; color:#1d4e89; }
     .chip.pronto, .chip.entregue { background:var(--verde-suave); color:var(--verde); }
     .passos { display:flex; gap:6px; margin:8px 0 12px; }
     .passos span { flex:1; text-align:center; font-size:.72rem; font-weight:700; padding:6px 4px; border-radius:999px; background:#efe6d4; color:var(--cinza); }
@@ -133,10 +134,11 @@
   </div>
   <div id="alerta" class="alerta" hidden>
     <div class="card">
-      <h2>Pedido novo do cardápio</h2>
+      <h2 id="alerta-titulo">Pedido novo do cardápio</h2>
       <p id="alerta-texto"></p>
-      <div class="passos"><span class="agora">Recebido</span><span>Aceito</span><span>Pronto</span></div>
-      <button class="verde" id="alerta-aceitar">Aceitar</button>
+      <div class="passos" id="alerta-passos"></div>
+      <button class="verde" id="alerta-pagar">Confirmar pagamento</button>
+      <button class="verde" id="alerta-aceitar" hidden>Aceitar e preparar</button>
       <button class="fantasma" id="alerta-recusar">Recusar</button>
     </div>
   </div>
@@ -245,21 +247,23 @@
 
     function passosPedido(pedido) {
       if (pedido.status === "recusado") return `<p><span class="chip recusado">Recusado</span></p>`;
-      const aceito = pedido.status === "confirmado" || pedido.status === "pronto" || pedido.status === "entregue";
+      const pago = ["pago", "confirmado", "pronto", "entregue"].includes(pedido.status);
+      const preparo = ["confirmado", "pronto", "entregue"].includes(pedido.status);
       const fim = pedido.status === "pronto" || pedido.status === "entregue";
       const ultimo = pedido.entrega === "entrega" ? "Entregue" : "Pronto";
-      return `<div class="passos"><span class="feito">Recebido</span><span class="${aceito ? "feito" : "agora"}">Aceito</span><span class="${fim ? "feito" : aceito ? "agora" : ""}">${ultimo}</span></div>`;
+      return `<div class="passos"><span class="feito">Recebido</span><span class="${pago ? "feito" : "agora"}">Pago</span><span class="${preparo ? "feito" : pago ? "agora" : ""}">Preparo</span><span class="${fim ? "feito" : preparo ? "agora" : ""}">${ultimo}</span></div>`;
     }
 
     function botoesPedido(pedido) {
-      if (pedido.status === "recebido") return `<button class="verde" data-confirmar="${esc(pedido.id)}">Aceitar</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> `;
+      if (pedido.status === "recebido") return `<button class="verde" data-pagar="${esc(pedido.id)}">Confirmar pagamento</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> `;
+      if (pedido.status === "pago") return `<button class="verde" data-confirmar="${esc(pedido.id)}">Aceitar e preparar</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> `;
       if (pedido.status === "confirmado" && pedido.entrega === "entrega") return `<button class="laranja" data-concluir="${esc(pedido.id)}">Concluir entrega</button> `;
       if (pedido.status === "confirmado") return `<button class="laranja" data-concluir="${esc(pedido.id)}">Pronto para retirada</button> `;
       return "";
     }
 
     function htmlPedidos(lista) {
-      const faixa = `<div class="faixa ouro"><strong>Pedidos do cardápio</strong><p>Aceitar baixa o estoque. Depois, marque pronto para retirada ou conclua a entrega. Essa segunda etapa não baixa o estoque de novo. Recusar devolve o pedido e não mexe no estoque.</p></div>`;
+      const faixa = `<div class="faixa ouro"><strong>Pedidos do cardápio</strong><p>Confirme o PIX antes de preparar. Aceitar e preparar baixa o estoque. Depois, marque pronto para retirada ou conclua a entrega. Essa última etapa não baixa o estoque de novo.</p></div>`;
       if (!lista.length) return `${faixa}<div class="card">Nenhum pedido chegou do cardápio ainda.</div>`;
       return faixa + `<div class="mosaico">${lista.map(({ pedido, itens, link }) => `<article class="card"><strong>${esc(pedido.hora)} · ${esc(pedido.cliente)}</strong><p><span class="chip ${esc(pedido.status)}">${esc(pedido.status)}</span> ${esc(pedido.entrega === "entrega" ? "Entrega" : "Retirada")}${pedido.endereco ? " · " + esc(pedido.endereco) : ""}</p>${passosPedido(pedido)}<p>${esc(itens.map(item => item.quantidade + "x " + item.nome + (item.detalhe ? " (" + item.detalhe + ")" : "")).join(" · "))}</p><p class="numero">${reais(pedido.total)}</p>${botoesPedido(pedido)}<a href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a></article>`).join("")}</div>`;
     }
@@ -344,6 +348,7 @@
           mostrar();
         } catch (erro) { msg(erro.message, true); }
       });
+      document.querySelectorAll("[data-pagar]").forEach(botao => botao.onclick = () => confirmarPagamento(botao.dataset.pagar));
       document.querySelectorAll("[data-confirmar]").forEach(botao => botao.onclick = () => aceitarPedido(botao.dataset.confirmar));
       document.querySelectorAll("[data-recusar]").forEach(botao => botao.onclick = () => recusarPedido(botao.dataset.recusar));
       document.querySelectorAll("[data-concluir]").forEach(botao => botao.onclick = () => concluirPedido(botao.dataset.concluir));
@@ -396,9 +401,23 @@
     function abrirAlerta(item) {
       const pedido = item.pedido;
       const itens = item.itens.map(atual => atual.quantidade + "x " + atual.nome).join(", ");
+      const aguardandoPix = pedido.status === "recebido";
       alertaId = pedido.id;
+      document.getElementById("alerta-titulo").textContent = aguardandoPix ? "Confirme o PIX deste pedido" : "Pedido pago, pronto para preparar";
       document.getElementById("alerta-texto").textContent = `${pedido.hora} · ${pedido.cliente} · ${pedido.entrega === "entrega" ? "Entrega" : "Retirada"}${pedido.endereco ? " · " + pedido.endereco : ""} · ${itens} · ${reais(pedido.total)}`;
+      document.getElementById("alerta-passos").innerHTML = passosPedido(pedido);
+      document.getElementById("alerta-pagar").hidden = !aguardandoPix;
+      document.getElementById("alerta-aceitar").hidden = aguardandoPix;
       document.getElementById("alerta").hidden = false;
+    }
+    async function confirmarPagamento(id) {
+      try {
+        await api("confirmarPagamento", { id });
+        if (alertaId === id) fecharAlerta();
+        msg("Pagamento confirmado. Agora o pedido pode ir para o preparo.");
+        mostrar();
+        vigiar();
+      } catch (erro) { msg(erro.message, true); }
     }
     async function aceitarPedido(id) {
       try {
@@ -429,7 +448,8 @@
       if (!acesso()) return;
       try {
         const lista = await api("pedidos");
-        const novos = lista.filter(item => item.pedido.status === "recebido");
+        const novos = lista.filter(item => item.pedido.status === "recebido" || item.pedido.status === "pago")
+          .sort((a, b) => (a.pedido.status === "recebido" ? 0 : 1) - (b.pedido.status === "recebido" ? 0 : 1));
         if (!novos.length) { fecharAlerta(); return; }
         abrirAlerta(novos.find(item => item.pedido.id === alertaId) || novos[0]);
       } catch (erro) { /* a próxima passada tenta de novo */ }
@@ -458,6 +478,7 @@
     }
 
     document.addEventListener("pointerdown", prepararSom, { once: true });
+    document.getElementById("alerta-pagar").onclick = () => { if (alertaId) confirmarPagamento(alertaId); };
     document.getElementById("alerta-aceitar").onclick = () => { if (alertaId) aceitarPedido(alertaId); };
     document.getElementById("alerta-recusar").onclick = () => { if (alertaId) recusarPedido(alertaId); };
     setInterval(() => {

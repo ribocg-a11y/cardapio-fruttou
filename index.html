@@ -1079,18 +1079,42 @@
       </div>
       <div class="form-group">
         <label for="order-address">Endereço, se for entrega</label>
-        <input id="order-address" type="text" placeholder="Rua, número, bairro" />
+        <input id="order-address" type="text" placeholder="Rua, número, bloco, apartamento e referência" />
+      </div>
+      <div id="aviso-pix" style="font-size: 0.86rem; margin: 8px 0 12px;">O pagamento é no PIX, antes de preparar. Não há pagamento na entrega nem na retirada.</div>
+      <div id="regras-entrega" hidden style="font-size: 0.86rem; background: #fff7e8; border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+        <strong>Regras da entrega</strong>
+        <ol style="margin: 8px 0 8px 18px; padding: 0;">
+          <li>O entregador para no portão ou na portaria. Em condomínio, ele não entra e não sobe.</li>
+          <li>O endereço completo é de quem pediu. Endereço errado ou incompleto pode impedir a entrega.</li>
+          <li>Ao chegar, há 10 minutos para receber. Se ninguém aparecer, o pedido pode ser cancelado sem devolução do PIX.</li>
+          <li>A taxa é R$ 20 em qualquer endereço. O prazo é uma estimativa e pode mudar por trânsito ou chuva.</li>
+          <li>Confira o pedido ao receber. Item errado, faltando ou estragado deve ser avisado no WhatsApp na hora.</li>
+        </ol>
+        <label style="display: flex; gap: 8px; align-items: flex-start;">
+          <input id="aceite-regras" type="checkbox" style="width: auto; margin-top: 3px;" />
+          <span>Li e aceito as regras. A compra só é concluída com este aceite.</span>
+        </label>
       </div>
 
       <button type="button" class="send-wa-btn" id="send-whatsapp-btn">
         Enviar Pedido no WhatsApp (98) 98339-6917
       </button>
+      <div id="pix-box" hidden style="margin-top: 12px;">
+        <p style="font-weight: 700;">Pague este PIX. O preparo começa quando a loja confirmar.</p>
+        <div id="pix-qr"></div>
+        <p id="pix-valor"></p>
+        <textarea id="pix-copia" readonly style="width: 100%; min-height: 72px;"></textarea>
+        <button type="button" class="mode-tab" id="copiar-pix">Copiar PIX</button>
+      </div>
       <div id="acompanhamento" hidden>
+        <div id="acompanhamento-passos" class="passos"></div>
         <p id="acompanhamento-texto"></p>
         <button type="button" class="mode-tab" id="atualizar-pedido">Atualizar situação</button>
       </div>
     </div>
   </div>
+  <script src="qrcode.js"></script>
   <script>
     const WHATSAPP_NUMBER = "5598983396917";
     const TAXA_ENTREGA = 20;
@@ -1215,6 +1239,8 @@
         taxaEl.hidden = !mostraTaxa;
         taxaEl.style.display = mostraTaxa ? "flex" : "none";
       }
+      const regras = document.getElementById("regras-entrega");
+      if (regras) regras.hidden = !entregaEscolhida();
 
       if (cart.length === 0) {
         listEl.innerHTML = '<p style="font-size: 0.86rem; color: var(--cinza); padding: 14px 0;">Sua sacola está vazia.</p>';
@@ -1498,6 +1524,11 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         alert("Para entrega, informe o endereço.");
         return;
       }
+      const aceitou = document.getElementById("aceite-regras").checked;
+      if (entrega === "entrega" && !aceitou) {
+        alert("Aceite as regras de entrega para concluir o pedido.");
+        return;
+      }
       const total = totalSacola();
       const lines = ["*NOVO PEDIDO — FRUTTOU*", `Cliente: ${name}`, `Modalidade: ${mode}`];
       if (endereco) lines.push(`Endereço: ${endereco}`);
@@ -1507,7 +1538,8 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         if (item.details) lines.push(`   _${item.details}_`);
       });
       if (entrega === "entrega") lines.push("", "Taxa de entrega: R$ 20,00");
-      lines.push("", `*Total: ${formatBRL(total)}*`);
+      lines.push("", "Pagamento: PIX antecipado. O preparo começa depois que a loja confirmar o PIX.");
+      lines.push(`*Total: ${formatBRL(total)}*`);
       const fallback = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       let url = fallback;
       try {
@@ -1520,6 +1552,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
             telefone: "",
             entrega,
             endereco,
+            aceiteRegras: entrega === "entrega" && aceitou,
             observacao: "",
             itens: cart.map(item => ({ produtoId: item.produtoId, quantidade: 1, selecao: item.selecao || [] }))
           })
@@ -1528,7 +1561,7 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
         if (!json.ok) throw new Error(json.erro || "Não consegui lançar o pedido na loja.");
         url = json.dados.link || fallback;
         localStorage.setItem("fruttou-pedido", json.dados.id);
-        pintarAcompanhamento({ id: json.dados.id, status: "recebido", situacao: "Recebido pela loja", entrega, total: json.dados.total, itens: cart.map(item => ({ quantidade: 1, nome: item.title })) });
+        pintarAcompanhamento({ id: json.dados.id, status: "recebido", situacao: "Aguardando o PIX", entrega, total: json.dados.total, pix: json.dados.pix, itens: cart.map(item => ({ quantidade: 1, nome: item.title })) });
       } catch (erro) {
         alert("O WhatsApp vai abrir, mas o pedido não entrou na loja: " + erro.message);
       }
@@ -1550,18 +1583,45 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
       }
     });
 
+    function barraPedido(status) {
+      const pago = ["pago", "confirmado", "pronto", "entregue"].includes(status);
+      const preparo = ["confirmado", "pronto", "entregue"].includes(status);
+      const fim = status === "pronto" || status === "entregue";
+      const ultimo = status === "entregue" ? "Entregue" : "Pronto";
+      const passo = (nome, feito, agora) => `<span style="flex:1;text-align:center;font-size:.72rem;font-weight:700;padding:6px 4px;border-radius:999px;background:${feito ? "#1E5427" : agora ? "#E3A31A" : "#efe6d4"};color:${feito ? "#fff" : "#3a3a3a"}">${nome}</span>`;
+      return `<div style="display:flex;gap:6px;margin:8px 0 12px;">${passo("Recebido", true, false)}${passo("Pago", pago, !pago)}${passo("Preparo", preparo, pago && !preparo)}${passo(ultimo, fim, preparo && !fim)}</div>`;
+    }
+
+    function mostrarPix(pix) {
+      const caixa = document.getElementById("pix-box");
+      if (!pix || !pix.copiaECola) {
+        caixa.hidden = true;
+        return;
+      }
+      document.getElementById("pix-valor").textContent = "Valor " + formatBRL(pix.valor);
+      document.getElementById("pix-copia").value = pix.copiaECola;
+      const qr = qrcode(0, "M");
+      qr.addData(pix.copiaECola);
+      qr.make();
+      document.getElementById("pix-qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2 });
+      caixa.hidden = false;
+    }
+
     function pintarAcompanhamento(dados) {
       const caixa = document.getElementById("acompanhamento");
       const texto = document.getElementById("acompanhamento-texto");
       const itens = (dados.itens || []).map(item => `${item.quantidade}x ${item.nome}`).join(", ");
       const complemento = {
-        recebido: "A loja ainda vai aceitar.",
-        confirmado: dados.entrega === "entrega" ? "A loja aceitou e vai entregar." : "A loja aceitou e está preparando.",
+        recebido: "Pague o PIX. O preparo começa quando a loja confirmar o pagamento.",
+        pago: "A loja confirmou o PIX e ainda vai começar o preparo.",
+        confirmado: dados.entrega === "entrega" ? "A loja está preparando e vai entregar." : "A loja está preparando.",
         pronto: "Seu pedido está pronto para retirada.",
         entregue: "A entrega foi concluída.",
         recusado: "A loja recusou este pedido."
       }[dados.status] || "A loja atualiza esta situação.";
+      document.getElementById("acompanhamento-passos").innerHTML = dados.status === "recusado" ? "" : barraPedido(dados.status);
       texto.textContent = `${dados.situacao}. ${itens ? itens + ". " : ""}${dados.total != null ? formatBRL(dados.total) + ". " : ""}${complemento}`;
+      mostrarPix(dados.status === "recebido" ? dados.pix : null);
       caixa.hidden = false;
     }
 
@@ -1577,6 +1637,17 @@ Pão integral ou tradicional com requeijão light, frango desfiado, cenoura rala
       if (!json.ok) throw new Error(json.erro || "Não encontrei o pedido.");
       pintarAcompanhamento(json.dados);
     }
+
+    document.getElementById("copiar-pix").addEventListener("click", async () => {
+      const campo = document.getElementById("pix-copia");
+      try {
+        await navigator.clipboard.writeText(campo.value);
+        document.getElementById("copiar-pix").textContent = "PIX copiado";
+      } catch {
+        campo.focus();
+        campo.select();
+      }
+    });
 
     document.getElementById("atualizar-pedido").addEventListener("click", () => {
       atualizarPedido().catch(erro => alert(erro.message));
