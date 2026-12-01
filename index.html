@@ -757,7 +757,7 @@
       </div>
       <div class="brand-tagline">
         <span class="pill-badge">Sabor natural em cada escolha</span>
-        <span>Sucos naturais • Salada de frutas • Smoothies &amp; shakes • Lanches</span>
+        <span>Sucos naturais • Overnight oats • Smoothies &amp; shakes • Lanches</span>
       </div>
     </div>
   </header>
@@ -777,17 +777,19 @@
     <div class="container">
       <div class="search-box">
         <span class="search-icon">🔍</span>
-        <input id="menu-search" type="search" placeholder="Buscar sabor, fruta, whey, sanduíche ou detox..." />
+        <input id="menu-search" type="search" placeholder="Buscar suco, overnight, smoothie, guaraná ou café..." />
       </div>
 
       <div class="category-chips" id="category-chips">
         <button type="button" class="chip active" data-cat="all">Todos</button>
         <button type="button" class="chip" data-cat="sucos-tradicionais">Sucos Naturais</button>
         <button type="button" class="chip" data-cat="sucos-detox">Sucos Detox</button>
-        <button type="button" class="chip" data-cat="salada">Salada &amp; Overnight</button>
+        <button type="button" class="chip" data-cat="overnight">Overnight Oats</button>
         <button type="button" class="chip" data-cat="smoothies">Smoothies &amp; Shakes</button>
-        <button type="button" class="chip" data-cat="lanches">Lanches Saudáveis</button>
+        <button type="button" class="chip" data-cat="lanches">Sanduíche</button>
+        <button type="button" class="chip" data-cat="guarana">Guaraná</button>
         <button type="button" class="chip" data-cat="bebidas">Outras Bebidas</button>
+        <button type="button" class="chip" data-cat="cafe">Café &amp; Lanches</button>
       </div>
 
       <!-- Sucos Naturais Tradicionais -->
@@ -818,62 +820,26 @@
         <div class="flavor-grid" id="detox-juices-list"></div>
       </section>
 
-      <!-- Monte sua Salada de Frutas • overnight oats -->
-      <section class="menu-section searchable-section" data-cat="salada">
+      <!-- Overnight Oats -->
+      <section class="menu-section searchable-section" data-cat="overnight">
         <div class="section-header">
-          <h2 class="section-title">Monte sua Salada de Frutas • overnight oats</h2>
-          <span class="section-tag">Pote 300ml R$ 15,90 • Pote 500ml R$ 24,90</span>
+          <h2 class="section-title">Overnight Oats</h2>
+          <span class="section-tag">R$ 24,90</span>
         </div>
-
-        <div class="size-toggle-row" id="salad-size-selector">
-          <button type="button" class="size-btn selected" data-size="Pote 300ml" data-price="15.90">
-            <span>Pote 300ml</span>
-            <span>R$ 15,90</span>
-          </button>
-          <button type="button" class="size-btn" data-size="Pote 500ml" data-price="24.90">
-            <span>Pote 500ml</span>
-            <span>R$ 24,90</span>
-          </button>
-        </div>
-
+        <p style="font-size: 0.9rem; margin-bottom: 12px;">Uma combinação perfeita de sabor e nutrição. Iogurte com chia, banana, manga e uva, granola, aveia e semente de abóbora.</p>
         <div class="builder-step">
           <div class="builder-step-title">
-            <span>1. Base (escolha 1)</span>
-            <span class="limit-badge" id="count-base">0/1 selecionada</span>
+            <span>Cobertura (escolha 1)</span>
+            <span class="limit-badge" id="count-cobertura">0/1 selecionada</span>
           </div>
-          <div class="option-pills" id="salad-bases"></div>
+          <div class="option-pills" id="oats-cobertura"></div>
         </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>2. Frutas (até 3)</span>
-            <span class="limit-badge" id="count-fruits">0/3 selecionadas</span>
-          </div>
-          <div class="option-pills" id="salad-fruits"></div>
-        </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>3. Acompanhamentos (até 3)</span>
-            <span class="limit-badge" id="count-toppings">0/3 selecionados</span>
-          </div>
-          <div class="option-pills" id="salad-toppings"></div>
-        </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>4. Molho (até 2)</span>
-            <span class="limit-badge" id="count-sauces">0/2 selecionados</span>
-          </div>
-          <div class="option-pills" id="salad-sauces"></div>
-        </div>
-
         <div class="builder-summary-bar">
           <div>
-            <strong id="salad-current-label">Pote 300ml — R$ 15,90</strong>
-            <div id="salad-selection-preview" style="font-size: 0.78rem; color: var(--cinza);">Selecione a base para adicionar à sacola.</div>
+            <strong>Overnight Oats — R$ 24,90</strong>
+            <div id="oats-selection-preview" style="font-size: 0.78rem; color: var(--cinza);">Escolha a cobertura: mel, leite condensado ou chocolate.</div>
           </div>
-          <button type="button" class="add-btn" id="add-salad-btn">+ Adicionar Pote</button>
+          <button type="button" class="add-btn" id="add-oats-btn">+ Adicionar</button>
         </div>
       </section>
 
@@ -889,10 +855,10 @@
       <!-- Lanches Saudáveis -->
       <section class="menu-section searchable-section" data-cat="lanches">
         <div class="section-header">
-          <h2 class="section-title">Lanches Saudáveis</h2>
+          <h2 class="section-title">Sanduíche Natural Artesanal</h2>
           <span class="section-tag">R$ 15,90</span>
         </div>
-
+        <p style="font-size: 0.9rem; margin-bottom: 12px;">Requeijão light, frango desfiado, cenoura ralada, milho, alface e tomate em fatias.</p>
         <div class="builder-step">
           <div class="builder-step-title">
             <span>Pão (escolha 1)</span>
@@ -900,54 +866,21 @@
           </div>
           <div class="option-pills" id="sand-bread"></div>
         </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>Proteína</span>
-            <span class="limit-badge">Peito de frango cozido e desfiado</span>
-          </div>
-          <p style="font-size: 0.82rem; color: var(--cinza);">Peito de frango cozido e desfiado incluso.</p>
-        </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>Cremosidade (escolha 1)</span>
-            <span class="limit-badge" id="count-creamy">0/1</span>
-          </div>
-          <div class="option-pills" id="sand-creamy"></div>
-        </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>Vegetais</span>
-            <span class="limit-badge" id="count-veg">0/3</span>
-          </div>
-          <div class="option-pills" id="sand-veg"></div>
-        </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>Complementos</span>
-            <span class="limit-badge" id="count-comp">0/4</span>
-          </div>
-          <div class="option-pills" id="sand-comp"></div>
-        </div>
-
-        <div class="builder-step">
-          <div class="builder-step-title">
-            <span>Temperos</span>
-            <span class="limit-badge" id="count-season">0/4</span>
-          </div>
-          <div class="option-pills" id="sand-season"></div>
-        </div>
-
         <div class="builder-summary-bar">
           <div>
             <strong>Sanduíche Natural Artesanal — R$ 15,90</strong>
-            <div id="sand-selection-preview" style="font-size: 0.78rem; color: var(--cinza);">Personalize seu sanduíche e adicione à sacola.</div>
+            <div id="sand-selection-preview" style="font-size: 0.78rem; color: var(--cinza);">Escolha o pão integral ou tradicional.</div>
           </div>
           <button type="button" class="add-btn" id="add-sandwich-btn">+ Adicionar Sanduíche</button>
         </div>
+      </section>
+
+      <section class="menu-section searchable-section" data-cat="guarana">
+        <div class="section-header">
+          <h2 class="section-title">Guaraná da Amazônia Tradicional</h2>
+          <span class="section-tag">Copo 500ml R$ 19,90</span>
+        </div>
+        <div class="flavor-grid" id="guarana-list"></div>
       </section>
 
       <!-- Outras Bebidas -->
@@ -957,6 +890,13 @@
           <span class="section-tag">Prontas</span>
         </div>
         <div class="flavor-grid" id="other-drinks-list"></div>
+      </section>
+
+      <section class="menu-section searchable-section" data-cat="cafe">
+        <div class="section-header">
+          <h2 class="section-title">Café &amp; Lanches</h2>
+        </div>
+        <div class="flavor-grid" id="cafe-list"></div>
       </section>
     </div>
   </main>
@@ -969,6 +909,7 @@
         <button type="button" class="print-btn" onclick="window.print()">Salvar / Imprimir PDF</button>
       </div>
 
+      <img src="cardapio.jpg" alt="Cartaz do cardápio Fruttou" style="width: 100%; border-radius: 16px; margin-bottom: 16px;" />
       <div class="pdf-poster">
         <div style="text-align: center; border-bottom: 2px solid var(--creme); padding-bottom: 14px;">
           <div class="brand-wordmark" style="justify-content: center; font-size: 2rem;">
@@ -989,6 +930,8 @@
               <li><span>Maracujá</span><span>Natural</span></li>
               <li><span>Melancia</span><span>Natural</span></li>
               <li><span>Laranja</span><span>Natural</span></li>
+              <li><span>Goiaba</span><span>Natural</span></li>
+              <li><span>Morango</span><span>Natural</span></li>
             </ul>
           </div>
 
@@ -1004,16 +947,16 @@
         </div>
 
         <div class="pdf-box" style="margin-top: 14px;">
-          <div class="pdf-box-title gold">Monte sua Salada de Frutas • overnight oats</div>
-          <p style="font-size: 0.82rem; font-weight: 700; color: var(--terracota); margin-bottom: 8px;">Pote 300ml R$ 15,90 • Pote 500ml R$ 24,90</p>
+          <div class="pdf-box-title gold">Overnight Oats — R$ 24,90</div>
+          <p style="font-size: 0.82rem; margin-bottom: 8px;">Uma combinação perfeita de sabor e nutrição.</p>
           <div class="pdf-grid-2" style="margin-top: 4px;">
             <div style="font-size: 0.8rem;">
-              <p><strong>1. Base (escolha 1):</strong> iogurte com chia, iogurte com tapioca ou iogurte com sagu, sorvete de chocolate ou baunilha.</p>
-              <p style="margin-top: 6px;"><strong>2. Frutas (até 3):</strong> abacaxi, manga, banana, uva roxa, morango, kiwi, melancia.</p>
+              <p><strong>Base:</strong> iogurte com chia.</p>
+              <p style="margin-top: 6px;"><strong>Frutas:</strong> banana, manga, uva.</p>
             </div>
             <div style="font-size: 0.8rem;">
-              <p><strong>3. Acompanhamentos (até 3):</strong> castanha, semente de abóbora, amendoim, granola, coco ralado, aveia, mix de frutas secas, nozes, uva-passa.</p>
-              <p style="margin-top: 6px;"><strong>4. Molho (até 2):</strong> mel, leite condensado ou chocolate.</p>
+              <p><strong>Acompanhamentos:</strong> granola, aveia, semente de abóbora.</p>
+              <p style="margin-top: 6px;"><strong>Cobertura:</strong> mel, leite condensado ou chocolate.</p>
             </div>
           </div>
         </div>
@@ -1022,35 +965,39 @@
           <div class="pdf-box">
             <div class="pdf-box-title terra">Smoothies &amp; Shakes — Copo 500ml R$ 26,90</div>
             <ul class="pdf-list">
-              <li><span><strong>1 - Frutas Vermelhas:</strong> framboesa, amora, morango, bebida vegetal, iogurte natural sem açúcar, gelo e adoçante/açúcar a gosto</span></li>
-              <li><span><strong>2 - Mamão, Banana &amp; Cenoura:</strong> banana e mamão congelados, cenoura fatiada, bebida vegetal gelada e mel/adoçante a gosto</span></li>
-              <li><span><strong>3 - Abacaxi, Coco &amp; Hortelã:</strong> abacaxi congelado, polpa de coco, hortelã fresca, iogurte natural congelado e água</span></li>
-              <li><span><strong>4 - Banana com Whey:</strong> bananas congeladas, iogurte natural, 1 scoop de whey protein (sem sabor ou coco) e água</span></li>
-              <li><span><strong>5 - Shake de Abacate com Whey:</strong> 1/2 abacate maduro, 1 scoop de whey (baunilha, chocolate ou neutro), 200ml de leite ou água</span></li>
+              <li><span><strong>1 - Tropical Manga Cremosa:</strong> manga, banana, água de coco</span></li>
+              <li><span><strong>2 - Pina Fresh:</strong> abacaxi, água de coco, iogurte natural, coco ralado</span></li>
+              <li><span><strong>3 - Avocado Cream:</strong> banana, abacate, leite desnatado</span></li>
+              <li><span><strong>4 - Banana Boat:</strong> bananas, leite desnatado, aveia, canela (opcional)</span></li>
             </ul>
           </div>
 
           <div class="pdf-box">
-            <div class="pdf-box-title terra">Lanches Saudáveis — R$ 15,90</div>
-            <p style="font-size: 0.8rem; margin-bottom: 8px;"><strong>Sanduíche Natural Artesanal:</strong></p>
-            <ul class="pdf-list">
-              <li><span><strong>Pão:</strong> integral ou tradicional</span></li>
-              <li><span><strong>Proteína:</strong> peito de frango cozido e desfiado</span></li>
-              <li><span><strong>Cremosidade:</strong> maionese light ou requeijão cremoso</span></li>
-              <li><span><strong>Vegetais:</strong> cenoura ralada, alface e tomate em fatias</span></li>
-              <li><span><strong>Complementos:</strong> milho, azeitonas, uva-passa e cheiro-verde</span></li>
-              <li><span><strong>Temperos:</strong> sal, pimenta, orégano, azeite e limão</span></li>
-            </ul>
+            <div class="pdf-box-title terra">Sanduíche Natural Artesanal — R$ 15,90</div>
+            <p style="font-size: 0.8rem;">Pão integral ou tradicional com requeijão light, frango desfiado, cenoura ralada, milho, alface e tomate em fatias.</p>
           </div>
         </div>
 
+        <div class="pdf-grid-2" style="margin-top: 14px;">
+          <div class="pdf-box">
+            <div class="pdf-box-title">Guaraná da Amazônia Tradicional</div>
+            <p style="font-size: 0.95rem; font-weight: 800; color: var(--terracota);">Copo 500ml — R$ 19,90</p>
+          </div>
+          <div class="pdf-box">
+            <div class="pdf-box-title">Outras Bebidas</div>
+            <ul class="pdf-list">
+              <li><span>Água sem Gás</span><strong>R$ 5,90</strong></li>
+              <li><span>Água com Gás</span><strong>R$ 6,90</strong></li>
+              <li><span>Água de Coco</span><strong>R$ 10,00</strong></li>
+              <li><span>Refrigerante</span><strong>R$ 7,90</strong></li>
+            </ul>
+          </div>
+        </div>
         <div class="pdf-box" style="margin-top: 14px;">
-          <div class="pdf-box-title">Outras Bebidas</div>
+          <div class="pdf-box-title" style="background: var(--terracota);">Café &amp; Lanches</div>
           <ul class="pdf-list">
-            <li><span>Água sem Gás</span><strong>R$ 5,90</strong></li>
-            <li><span>Água com Gás</span><strong>R$ 6,90</strong></li>
-            <li><span>Água de Coco</span><strong>R$ 10,00</strong></li>
-            <li><span>Refrigerante</span><strong>R$ 7,90</strong></li>
+            <li><span>Café Coado</span><strong>R$ 4,90</strong></li>
+            <li><span>Misto Quente</span><strong>R$ 6,90</strong></li>
           </ul>
         </div>
 
@@ -1127,77 +1074,44 @@
   <script>
     const WHATSAPP_NUMBER = "5598983396917";
 
-    const TRADITIONAL_JUICES = ["Abacaxi", "Acerola", "Manga", "Maracujá", "Melancia", "Laranja"];
+    const TRADITIONAL_JUICES = ["Abacaxi", "Acerola", "Manga", "Maracujá", "Melancia", "Laranja", "Goiaba", "Morango"];
     const DETOX_JUICES = [
       { name: "Detox 1", desc: "Abacaxi, couve, gengibre e água de coco" },
       { name: "Detox 2", desc: "Couve, maçã verde, limão, gengibre e água de coco" },
       { name: "Detox 3", desc: "Cenoura, laranja e gengibre" }
     ];
 
-    const SALAD_BASES = [
-      "Iogurte com chia",
-      "Iogurte com tapioca",
-      "Iogurte com sagu",
-      "Sorvete de chocolate",
-      "Sorvete de baunilha"
-    ];
-    const SALAD_FRUITS = ["Abacaxi", "Manga", "Banana", "Uva roxa", "Morango", "Kiwi", "Melancia"];
-    const SALAD_TOPPINGS = [
-      "Castanha", "Semente de abóbora", "Amendoim", "Granola",
-      "Coco ralado", "Aveia", "Mix de frutas secas", "Nozes", "Uva-passa"
-    ];
-    const SALAD_SAUCES = ["Mel", "Leite condensado", "Chocolate"];
+    const OATS_COBERTURA = ["Mel", "Leite condensado", "Chocolate"];
 
     const SMOOTHIES = [
       {
         id: "sm1",
-        name: "1 - Frutas Vermelhas",
+        name: "1 - Tropical Manga Cremosa",
         price: 26.90,
-        desc: "Framboesa, amora, morango, bebida vegetal, iogurte natural sem açúcar, gelo e adoçante/açúcar a gosto",
-        sweetOpts: ["Adoçante a gosto", "Açúcar a gosto", "Sem adoçar"],
-        baseOpts: ["Bebida vegetal + iogurte natural sem açúcar"]
+        desc: "Manga, banana e água de coco"
       },
       {
         id: "sm2",
-        name: "2 - Mamão, Banana & Cenoura",
+        name: "2 - Pina Fresh",
         price: 26.90,
-        desc: "Banana e mamão congelados, cenoura fatiada, bebida vegetal gelada e mel/adoçante a gosto",
-        sweetOpts: ["Mel a gosto", "Adoçante a gosto", "Sem adoçar"],
-        baseOpts: ["Bebida vegetal gelada"]
+        desc: "Abacaxi, água de coco, iogurte natural e coco ralado"
       },
       {
         id: "sm3",
-        name: "3 - Abacaxi, Coco & Hortelã",
+        name: "3 - Avocado Cream",
         price: 26.90,
-        desc: "Abacaxi congelado, polpa de coco, hortelã fresca, iogurte natural congelado e água",
-        sweetOpts: ["Padrão da receita"],
-        baseOpts: ["Iogurte natural congelado e água"]
+        desc: "Banana, abacate e leite desnatado"
       },
       {
         id: "sm4",
-        name: "4 - Banana com Whey",
+        name: "4 - Banana Boat",
         price: 26.90,
-        desc: "Bananas congeladas, iogurte natural, 1 scoop de whey protein (sem sabor ou coco) e água",
-        sweetOpts: ["Whey Sem Sabor", "Whey Coco"],
-        baseOpts: ["Água + iogurte natural"]
-      },
-      {
-        id: "sm5",
-        name: "5 - Shake de Abacate com Whey",
-        price: 26.90,
-        desc: "1/2 abacate maduro, 1 scoop de whey (baunilha, chocolate ou neutro), 200ml de leite ou água",
-        sweetOpts: ["Whey Baunilha", "Whey Chocolate", "Whey Neutro"],
-        baseOpts: ["200ml de leite", "200ml de água"]
+        desc: "Bananas, leite desnatado, aveia e canela opcional",
+        extraOpts: ["Sem canela", "Com canela"]
       }
     ];
 
-    const SANDWICH_OPTS = {
-      bread: ["Pão integral", "Pão tradicional"],
-      creamy: ["Maionese light", "Requeijão cremoso"],
-      veg: ["Cenoura ralada", "Alface", "Tomate em fatias"],
-      comp: ["Milho", "Azeitonas", "Uva-passa", "Cheiro-verde"],
-      season: ["Sal", "Pimenta", "Orégano", "Azeite", "Limão"]
-    };
+    const SANDWICH_BREAD = ["Pão integral", "Pão tradicional"];
 
     const OTHER_DRINKS = [
       { name: "Água sem Gás", price: 5.90 },
@@ -1205,24 +1119,15 @@
       { name: "Água de Coco", price: 10.00 },
       { name: "Refrigerante", price: 7.90 }
     ];
+    const GUARANA = [{ name: "Guaraná da Amazônia Tradicional 500ml", price: 19.90 }];
+    const CAFE_LANCHES = [
+      { name: "Café Coado", price: 4.90 },
+      { name: "Misto Quente", price: 6.90 }
+    ];
 
     let selectedJuiceSize = { size: "300ml", price: 9.90 };
-    let selectedSaladSize = { size: "Pote 300ml", price: 15.90 };
-
-    const saladState = {
-      base: [],
-      fruits: [],
-      toppings: [],
-      sauces: []
-    };
-
-    const sandState = {
-      bread: [],
-      creamy: [],
-      veg: [],
-      comp: [],
-      season: []
-    };
+    const oatsState = { cobertura: [] };
+    const sandState = { bread: [] };
 
     let cart = [];
 
@@ -1331,32 +1236,18 @@
       });
     }
 
-    function updateSaladBuilder() {
-      document.getElementById("salad-current-label").textContent = `${selectedSaladSize.size} — ${formatBRL(selectedSaladSize.price)}`;
-      document.getElementById("count-base").textContent = `${saladState.base.length}/1 selecionada`;
-      document.getElementById("count-fruits").textContent = `${saladState.fruits.length}/3 selecionadas`;
-      document.getElementById("count-toppings").textContent = `${saladState.toppings.length}/3 selecionados`;
-      document.getElementById("count-sauces").textContent = `${saladState.sauces.length}/2 selecionados`;
-
-      renderPillGroup("salad-bases", SALAD_BASES, saladState.base, 1, updateSaladBuilder);
-      renderPillGroup("salad-fruits", SALAD_FRUITS, saladState.fruits, 3, updateSaladBuilder);
-      renderPillGroup("salad-toppings", SALAD_TOPPINGS, saladState.toppings, 3, updateSaladBuilder);
-      renderPillGroup("salad-sauces", SALAD_SAUCES, saladState.sauces, 2, updateSaladBuilder);
-
-      const parts = [];
-      if (saladState.base.length) parts.push("Base: " + saladState.base.join(", "));
-      if (saladState.fruits.length) parts.push("Frutas: " + saladState.fruits.join(", "));
-      if (saladState.toppings.length) parts.push("Acomp.: " + saladState.toppings.join(", "));
-      if (saladState.sauces.length) parts.push("Molho: " + saladState.sauces.join(", "));
-
-      document.getElementById("salad-selection-preview").textContent =
-        parts.length ? parts.join(" • ") : "Selecione a base e demais opções desejadas.";
+    function updateOatsBuilder() {
+      document.getElementById("count-cobertura").textContent = `${oatsState.cobertura.length}/1 selecionada`;
+      renderPillGroup("oats-cobertura", OATS_COBERTURA, oatsState.cobertura, 1, updateOatsBuilder);
+      document.getElementById("oats-selection-preview").textContent = oatsState.cobertura.length
+        ? `Cobertura: ${oatsState.cobertura.join(", ")}`
+        : "Escolha a cobertura: mel, leite condensado ou chocolate.";
     }
 
     function renderSmoothies() {
       const container = document.getElementById("smoothies-list");
       container.innerHTML = SMOOTHIES.map(sm => `
-        <div class="shake-card searchable-item" data-search="${sm.name.toLowerCase()} ${sm.desc.toLowerCase()} smoothie shake whey">
+        <div class="shake-card searchable-item" data-search="${sm.name.toLowerCase()} ${sm.desc.toLowerCase()} smoothie shake">
           <div class="shake-top">
             <div>
               <div class="flavor-name">${sm.name} • Copo 500ml</div>
@@ -1365,12 +1256,7 @@
             <span class="price-text">${formatBRL(sm.price)}</span>
           </div>
           <div class="shake-controls">
-            <select id="sweet-${sm.id}">
-              ${sm.sweetOpts.map(o => `<option value="${o}">${o}</option>`).join("")}
-            </select>
-            <select id="base-${sm.id}">
-              ${sm.baseOpts.map(o => `<option value="${o}">${o}</option>`).join("")}
-            </select>
+            ${sm.extraOpts ? `<select id="extra-${sm.id}">${sm.extraOpts.map(o => `<option value="${o}">${o}</option>`).join("")}</select>` : ""}
             <button type="button" class="add-btn" onclick="addSmoothieToCart('${sm.id}')">+ Adicionar Copo</button>
           </div>
         </div>
@@ -1380,42 +1266,25 @@
     function addSmoothieToCart(id) {
       const sm = SMOOTHIES.find(x => x.id === id);
       if (!sm) return;
-      const sweet = document.getElementById(`sweet-${id}`).value;
-      const base = document.getElementById(`base-${id}`).value;
-      addToCart(`${sm.name} (500ml)`, sm.price, `${sweet} • ${base}`);
+      const extraEl = document.getElementById(`extra-${id}`);
+      const extra = extraEl ? extraEl.value : "";
+      addToCart(`${sm.name} (500ml)`, sm.price, extra || sm.desc);
     }
 
     function updateSandwichBuilder() {
       document.getElementById("count-bread").textContent = `${sandState.bread.length}/1`;
-      document.getElementById("count-creamy").textContent = `${sandState.creamy.length}/1`;
-      document.getElementById("count-veg").textContent = `${sandState.veg.length}/3`;
-      document.getElementById("count-comp").textContent = `${sandState.comp.length}/4`;
-      document.getElementById("count-season").textContent = `${sandState.season.length}/4`;
-
-      renderPillGroup("sand-bread", SANDWICH_OPTS.bread, sandState.bread, 1, updateSandwichBuilder);
-      renderPillGroup("sand-creamy", SANDWICH_OPTS.creamy, sandState.creamy, 1, updateSandwichBuilder);
-      renderPillGroup("sand-veg", SANDWICH_OPTS.veg, sandState.veg, 3, updateSandwichBuilder);
-      renderPillGroup("sand-comp", SANDWICH_OPTS.comp, sandState.comp, 4, updateSandwichBuilder);
-      renderPillGroup("sand-season", SANDWICH_OPTS.season, sandState.season, 4, updateSandwichBuilder);
-
-      const summary = [];
-      if (sandState.bread.length) summary.push(sandState.bread.join(", "));
-      summary.push("Frango cozido e desfiado");
-      if (sandState.creamy.length) summary.push(sandState.creamy.join(", "));
-      if (sandState.veg.length) summary.push("Veg: " + sandState.veg.join(", "));
-      if (sandState.comp.length) summary.push("Comp.: " + sandState.comp.join(", "));
-      if (sandState.season.length) summary.push("Temp.: " + sandState.season.join(", "));
-
-      document.getElementById("sand-selection-preview").textContent = summary.join(" • ");
+      renderPillGroup("sand-bread", SANDWICH_BREAD, sandState.bread, 1, updateSandwichBuilder);
+      const bread = sandState.bread.length ? sandState.bread.join(", ") : "Escolha o pão";
+      document.getElementById("sand-selection-preview").textContent =
+        `${bread} • requeijão light, frango desfiado, cenoura, milho, alface e tomate`;
     }
 
-    function renderOtherDrinks() {
-      const container = document.getElementById("other-drinks-list");
-      container.innerHTML = OTHER_DRINKS.map(d => `
-        <div class="flavor-card searchable-item" data-search="${d.name.toLowerCase()} bebida agua coco refrigerante">
+    function renderPriceList(containerId, items, busca) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(d => `
+        <div class="flavor-card searchable-item" data-search="${d.name.toLowerCase()} ${busca}">
           <div>
             <div class="flavor-name">${d.name}</div>
-            <div class="flavor-desc">Bebida gelada</div>
           </div>
           <div class="flavor-footer">
             <span class="price-text">${formatBRL(d.price)}</span>
@@ -1425,6 +1294,12 @@
       `).join("");
     }
 
+    function renderOtherDrinks() {
+      renderPriceList("other-drinks-list", OTHER_DRINKS, "bebida agua coco refrigerante");
+      renderPriceList("guarana-list", GUARANA, "guarana amazonia");
+      renderPriceList("cafe-list", CAFE_LANCHES, "cafe coado misto quente");
+    }
+
     function buildWhatsAppMenuText() {
       return `*FRUTTOU — SUCOS NATURAIS*
 _Sabor natural em cada escolha • Mais saúde para o seu dia!_
@@ -1432,7 +1307,7 @@ WhatsApp: (98) 98339-6917
 
 *SUCOS NATURAIS TRADICIONAIS*
 • 300ml: R$ 9,90 | 500ml: R$ 14,90
-Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja
+Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja, Goiaba, Morango
 
 *SUCOS DETOX*
 • 300ml: R$ 9,90 | 500ml: R$ 14,90
@@ -1440,34 +1315,34 @@ Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja
 2) Detox 2: Couve, maçã verde, limão, gengibre e água de coco
 3) Detox 3: Cenoura, laranja e gengibre
 
-*MONTE SUA SALADA DE FRUTAS • OVERNIGHT OATS*
-• Pote 300ml: R$ 15,90 | Pote 500ml: R$ 24,90
-1. Base (escolha 1): iogurte com chia, iogurte com tapioca ou iogurte com sagu, sorvete de chocolate ou baunilha
-2. Frutas (até 3): abacaxi, manga, banana, uva roxa, morango, kiwi, melancia
-3. Acompanhamentos (até 3): castanha, semente de abóbora, amendoim, granola, coco ralado, aveia, mix de frutas secas, nozes, uva-passa
-4. Molho (até 2): mel, leite condensado ou chocolate
+*OVERNIGHT OATS — R$ 24,90*
+Uma combinação perfeita de sabor e nutrição.
+• Base: iogurte com chia
+• Frutas: banana, manga, uva
+• Acompanhamentos: granola, aveia, semente de abóbora
+• Cobertura: mel, leite condensado ou chocolate
 
 *SMOOTHIES & SHAKES — Copo 500ml (R$ 26,90)*
-1) Frutas Vermelhas: framboesa, amora, morango, bebida vegetal, iogurte natural sem açúcar, gelo e adoçante/açúcar a gosto
-2) Mamão, Banana & Cenoura: banana e mamão congelados, cenoura fatiada, bebida vegetal gelada e mel/adoçante a gosto
-3) Abacaxi, Coco & Hortelã: abacaxi congelado, polpa de coco, hortelã fresca, iogurte natural congelado e água
-4) Banana com Whey: bananas congeladas, iogurte natural, 1 scoop de whey protein (sem sabor ou coco) e água
-5) Shake de Abacate com Whey: 1/2 abacate maduro, 1 scoop de whey (baunilha, chocolate ou neutro), 200ml de leite ou água
+1) Tropical Manga Cremosa: manga, banana, água de coco
+2) Pina Fresh: abacaxi, água de coco, iogurte natural, coco ralado
+3) Avocado Cream: banana, abacate, leite desnatado
+4) Banana Boat: bananas, leite desnatado, aveia, canela (opcional)
 
-*LANCHES SAUDÁVEIS — R$ 15,90*
-• Sanduíche Natural Artesanal
-- Pão: integral ou tradicional
-- Proteína: peito de frango cozido e desfiado
-- Cremosidade: maionese light ou requeijão cremoso
-- Vegetais: cenoura ralada, alface e tomate em fatias
-- Complementos: milho, azeitonas, uva-passa e cheiro-verde
-- Temperos: sal, pimenta, orégano, azeite e limão
+*SANDUÍCHE NATURAL ARTESANAL — R$ 15,90*
+Pão integral ou tradicional com requeijão light, frango desfiado, cenoura ralada, milho, alface e tomate em fatias.
+
+*GUARANÁ DA AMAZÔNIA TRADICIONAL*
+• Copo 500ml: R$ 19,90
 
 *OUTRAS BEBIDAS*
 • Água sem Gás: R$ 5,90
 • Água com Gás: R$ 6,90
 • Água de Coco: R$ 10,00
-• Refrigerante: R$ 7,90`;
+• Refrigerante: R$ 7,90
+
+*CAFÉ & LANCHES*
+• Café Coado: R$ 4,90
+• Misto Quente: R$ 6,90`;
     }
 
     // Troca de abas principais
@@ -1514,40 +1389,20 @@ Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja
       });
     });
 
-    // Seletor de tamanho da salada / overnight oats
-    document.querySelectorAll("#salad-size-selector .size-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#salad-size-selector .size-btn").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-        selectedSaladSize = { size: btn.dataset.size, price: Number(btn.dataset.price) };
-        updateSaladBuilder();
-      });
+    document.getElementById("add-oats-btn").addEventListener("click", () => {
+      if (oatsState.cobertura.length === 0) {
+        alert("Escolha a cobertura: mel, leite condensado ou chocolate.");
+        return;
+      }
+      addToCart("Overnight Oats", 24.90, `Cobertura: ${oatsState.cobertura.join(", ")} • iogurte com chia, banana, manga, uva, granola, aveia e semente de abóbora`);
     });
 
-    // Adicionar Salada / Overnight Oats
-    document.getElementById("add-salad-btn").addEventListener("click", () => {
-      const details = [
-        saladState.base.length ? `Base: ${saladState.base.join(", ")}` : null,
-        saladState.fruits.length ? `Frutas: ${saladState.fruits.join(", ")}` : null,
-        saladState.toppings.length ? `Acomp.: ${saladState.toppings.join(", ")}` : null,
-        saladState.sauces.length ? `Molho: ${saladState.sauces.join(", ")}` : null
-      ].filter(Boolean).join(" | ");
-
-      addToCart(`Salada de Frutas / Overnight Oats (${selectedSaladSize.size})`, selectedSaladSize.price, details);
-    });
-
-    // Adicionar Sanduíche Natural Artesanal
     document.getElementById("add-sandwich-btn").addEventListener("click", () => {
-      const details = [
-        sandState.bread.length ? `Pão: ${sandState.bread.join(", ")}` : null,
-        "Proteína: peito de frango cozido e desfiado",
-        sandState.creamy.length ? `Cremosidade: ${sandState.creamy.join(", ")}` : null,
-        sandState.veg.length ? `Vegetais: ${sandState.veg.join(", ")}` : null,
-        sandState.comp.length ? `Complementos: ${sandState.comp.join(", ")}` : null,
-        sandState.season.length ? `Temperos: ${sandState.season.join(", ")}` : null
-      ].filter(Boolean).join(" | ");
-
-      addToCart("Sanduíche Natural Artesanal", 15.90, details);
+      if (sandState.bread.length === 0) {
+        alert("Escolha o pão integral ou tradicional.");
+        return;
+      }
+      addToCart("Sanduíche Natural Artesanal", 15.90, `${sandState.bread.join(", ")} • requeijão light, frango desfiado, cenoura, milho, alface e tomate`);
     });
 
     // Modal da sacola
@@ -1582,8 +1437,7 @@ Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja
       });
 
       lines.push("", `*Total: ${formatBRL(total)}*`);
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("
-"))}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank", "noopener");
     });
 
@@ -1605,7 +1459,7 @@ Sabores: Abacaxi, Acerola, Manga, Maracujá, Melancia, Laranja
     // Inicialização
     renderTraditionalJuices();
     renderDetoxJuices();
-    updateSaladBuilder();
+    updateOatsBuilder();
     renderSmoothies();
     updateSandwichBuilder();
     renderOtherDrinks();
