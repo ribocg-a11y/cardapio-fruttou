@@ -9,77 +9,128 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --verde:#1E5427; --verde-escuro:#143A1B; --verde-suave:#EBF3EC; --terracota:#C54E1A; --creme:#F8F1E3; --papel:#FFFDF9; --carvao:#36342F; --cinza:#68655E; --borda:#E6DEC8; }
+    :root {
+      --verde:#1E5427; --verde-2:#2F8F4E; --verde-suave:#E7F5EA; --laranja:#E36B12; --terracota:#C54E1A;
+      --ouro:#E3A31A; --ouro-suave:#FFF4D8; --creme:#F6F1E6; --papel:#FFFDF8; --carvao:#3A3A3A; --cinza:#68655E; --borda:#E6DEC8;
+    }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    body { margin:0; font-family:"DM Sans", sans-serif; background:#efe6d4; color:var(--carvao); }
-    .app { max-width:480px; min-height:100dvh; margin:0 auto; background:var(--creme); position:relative; }
-    header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; padding:22px 18px 14px; background:linear-gradient(160deg,#fffdf9,#f3ead6); border-bottom:1px solid var(--borda); }
-    .marca { margin:0; font-family:Montserrat, sans-serif; font-weight:800; letter-spacing:-.03em; color:var(--verde); font-size:1.35rem; }
-    h1 { margin:0; font-family:Montserrat, sans-serif; font-size:1rem; color:var(--verde-escuro); }
-    #loja { margin:4px 0 0; color:var(--cinza); font-size:.82rem; }
-    main { padding:16px 16px 108px; }
-    .card { background:var(--papel); border:1px solid var(--borda); border-radius:18px; padding:14px; margin:0 0 12px; box-shadow:0 8px 24px rgba(30,84,39,.05); }
-    h2 { margin:0 0 8px; font-family:Montserrat, sans-serif; font-size:.95rem; }
+    body { margin:0; font-family:"DM Sans", sans-serif; background:radial-gradient(1200px 500px at 10% -10%, #fff7e4, transparent 50%), radial-gradient(900px 400px at 110% 0%, #e7f5ea, transparent 46%), var(--creme); color:var(--carvao); }
     button, input, select { font:inherit; }
     button { border:0; border-radius:999px; padding:10px 14px; font-weight:700; cursor:pointer; }
     .verde { background:var(--verde); color:#fff; }
-    .laranja { background:var(--terracota); color:#fff; }
-    .fantasma { background:#efe4cf; color:var(--carvao); }
-    input, select { width:100%; border:1px solid var(--borda); border-radius:12px; padding:12px; margin:6px 0 10px; background:#fff; }
-    .entrada { min-height:70dvh; display:flex; align-items:center; }
-    .entrada h2 { font-size:1.35rem; }
-    .grade { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
-    .numero { font-family:Montserrat, sans-serif; font-size:1.25rem; color:var(--verde-escuro); }
-    .linha { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid #f0e6d6; }
+    .laranja { background:var(--laranja); color:#fff; }
+    .ouro { background:var(--ouro); color:#3a2a00; }
+    .fantasma { background:#fff; color:var(--verde); border:1px solid var(--borda); }
+    img { max-width:100%; }
+    .app { width:min(1180px, 100%); margin:0 auto; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 18px 8px; }
+    .marca { display:flex; align-items:center; gap:12px; min-width:0; }
+    .marca img { width:min(240px, 52vw); height:78px; object-fit:contain; object-position:left center; }
+    .assinatura { margin:0; font-family:Caveat, cursive; color:var(--laranja); font-size:1.45rem; line-height:1; }
+    h1 { margin:2px 0 0; font-family:Montserrat, sans-serif; font-size:1.05rem; color:var(--verde); }
+    #loja { margin:2px 0 0; color:var(--cinza); font-size:.82rem; }
+    .corpo { display:block; }
+    main { padding:8px 16px 112px; }
+    .faixa { border-radius:18px; padding:14px 16px; margin:0 0 14px; color:#fff; }
+    .faixa p { margin:4px 0 0; }
+    .faixa.verde { background:linear-gradient(135deg, var(--verde), var(--verde-2)); }
+    .faixa.laranja { background:linear-gradient(135deg, var(--terracota), var(--laranja)); }
+    .faixa.ouro { background:linear-gradient(135deg, #c4890a, var(--ouro)); color:#3a2a00; }
+    .faixa.marrom { background:linear-gradient(135deg, #7a4e32, #a86b45); }
+    h2 { margin:0 0 10px; font-family:Montserrat, sans-serif; font-size:1rem; }
+    .card, .insumo, .produto { background:var(--papel); border:1px solid var(--borda); border-radius:18px; padding:14px; box-shadow:0 10px 24px rgba(30,84,39,.06); }
+    .grade { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin-bottom:14px; }
+    .mosaico, .vitrine { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+    .numero { font-family:Montserrat, sans-serif; font-size:1.45rem; }
+    .bloco { margin:0 0 16px; }
+    .titulo-secao { display:flex; align-items:center; gap:8px; color:#fff; border-radius:14px; padding:8px 12px; margin:0 0 10px; font-family:Montserrat, sans-serif; }
+    .linha { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid #f0e6d6; }
     .linha:last-child { border-bottom:0; }
     .aviso { color:#8a5a00; margin:6px 0; }
     .erro, .ok { padding:10px 12px; border-radius:12px; margin:0 0 12px; }
     .erro { background:#fde8e6; color:#a33b32; }
-    .ok { background:var(--verde-suave); color:var(--verde-escuro); }
-    nav { position:fixed; left:50%; bottom:0; transform:translateX(-50%); width:min(480px,100%); display:grid; grid-template-columns:repeat(6,1fr); background:var(--papel); border-top:1px solid var(--borda); padding:8px 4px calc(8px + env(safe-area-inset-bottom)); }
-    nav button { background:transparent; color:var(--cinza); border-radius:12px; padding:6px 2px; font-size:.68rem; display:flex; flex-direction:column; align-items:center; gap:2px; }
-    nav button.ativo { background:var(--verde-suave); color:var(--verde); }
-    .opcoes { display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+    .ok { background:var(--verde-suave); color:var(--verde); }
+    .entrada { min-height:70dvh; display:grid; place-items:center; }
+    .entrada .card { width:min(440px, 100%); }
+    input, select { width:100%; border:1px solid var(--borda); border-radius:12px; padding:12px; margin:6px 0 10px; background:#fff; }
+    .qtd { font-family:Montserrat, sans-serif; font-size:1.6rem; margin:6px 0; color:var(--verde); }
+    .qtd small { font-family:"DM Sans", sans-serif; font-size:.8rem; color:var(--cinza); }
+    .barra { height:8px; border-radius:99px; background:#efe6d4; overflow:hidden; margin:8px 0; }
+    .barra span { display:block; height:100%; background:var(--verde-2); }
+    .insumo.baixo { border-color:#e3a31a; }
+    .insumo.negativo { border-color:#c54e1a; }
+    .insumo.alto { border-color:#7a4e32; }
+    .lancar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .lancar input { width:120px; margin:0; }
+    .chip { display:inline-block; border-radius:999px; padding:3px 8px; font-size:.75rem; font-weight:700; background:var(--ouro-suave); }
+    .chip.confirmado { background:var(--verde-suave); color:var(--verde); }
+    .chip.recusado { background:#fde8e6; color:#a33b32; }
+    nav { background:var(--papel); }
+    nav button { background:transparent; color:var(--cinza); border-radius:14px; }
+    nav button.ativo { background:var(--verde); color:#fff; }
+    .opcoes { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
     .opcoes button { background:#fff; border:1px solid var(--borda); color:var(--carvao); }
-    .opcoes button.escolhida { background:var(--verde); color:#fff; }
+    .opcoes button.escolhida { background:var(--verde); color:#fff; border-color:var(--verde); }
+    @media (max-width: 959px) {
+      .grade { grid-template-columns:1fr 1fr; }
+      nav { position:fixed; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(6, 1fr); border-top:1px solid var(--borda); padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:5; }
+      nav button { padding:6px 2px; font-size:.68rem; }
+    }
+    @media (min-width: 960px) {
+      .corpo { display:grid; grid-template-columns:220px minmax(0, 1fr); align-items:start; }
+      main { padding:8px 18px 28px; }
+      nav { position:sticky; top:12px; display:flex; flex-direction:column; gap:6px; margin:8px 0 0 16px; padding:10px; border-radius:18px; border:1px solid var(--borda); }
+      nav button { text-align:left; padding:12px 14px; }
+    }
+    @media (max-width: 640px) {
+      header { align-items:flex-start; }
+      .grade, .mosaico, .vitrine { grid-template-columns:1fr; }
+      .marca img { height:58px; }
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <div>
-        <p class="marca">Fruttou</p>
-        <h1>Gestão da loja</h1>
-        <p id="loja"></p>
+      <div class="marca">
+        <img src="logo.jpg" alt="Fruttou Sucos Naturais" />
+        <div>
+          <p class="assinatura">Mais saúde para o seu dia</p>
+          <h1>Gestão da loja</h1>
+          <p id="loja"></p>
+        </div>
       </div>
       <button class="fantasma" id="sair" hidden>Sair</button>
     </header>
-    <main>
-      <section id="acesso" class="entrada">
-        <div class="card">
-          <h2>Entrar</h2>
-          <p>Código da loja para vender, ver pedidos, estoque, compras e perdas.</p>
-          <input id="senha" type="password" autocomplete="off" placeholder="Código da loja" />
-          <button class="verde" id="entrar">Entrar</button>
-          <p id="erro-acesso" class="erro" hidden></p>
-        </div>
-      </section>
-      <section id="conteudo" hidden>
-        <p id="mensagem" hidden></p>
-        <div id="tela"></div>
-      </section>
-    </main>
-    <nav id="menu" hidden></nav>
+    <div class="corpo">
+      <nav id="menu" hidden></nav>
+      <main>
+        <section id="acesso" class="entrada">
+          <div class="card">
+            <h2>Entrar na loja</h2>
+            <p>O código abre vendas, pedidos do cardápio, estoque, compras e perdas.</p>
+            <input id="senha" type="password" autocomplete="off" placeholder="Código da loja" />
+            <button class="verde" id="entrar">Entrar</button>
+            <p id="erro-acesso" class="erro" hidden></p>
+          </div>
+        </section>
+        <section id="conteudo" hidden>
+          <p id="mensagem" hidden></p>
+          <div id="tela"></div>
+        </section>
+      </main>
+    </div>
   </div>
   <script>
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(reg => reg.update());
   </script>
   <script src="api.js"></script>
   <script>
     const ABAS = [["Painel","Início"],["Vendas","Vender"],["Pedidos","Pedidos"],["Estoque","Estoque"],["Compras","Compras"],["Perdas","Perdas"]];
+    const CORES = { Frutas:"#1E5427", Folhas:"#2F8F4E", "Laticínios":"#C54E1A", Proteínas:"#7A4E32", Mercearia:"#C4890A", Bebidas:"#1E5427", Temperos:"#C46A4A" };
     let aba = "Painel";
     let catalogo = { produtos: [], opcoes: [] };
     const reais = valor => Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -87,14 +138,27 @@
     const acesso = () => localStorage.getItem("fruttou-acesso") || "";
 
     async function api(acao, extra) {
-      const resposta = await fetch(window.FRUTTOU_API, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(Object.assign({ acao, acesso: acesso() }, extra || {}))
-      });
-      const json = await resposta.json();
-      if (!json.ok) throw new Error(json.erro || "Falha na gestão.");
-      return json.dados;
+      let falha;
+      for (let tentativa = 0; tentativa < 2; tentativa++) {
+        try {
+          const resposta = await fetch(window.FRUTTOU_API, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(Object.assign({ acao, acesso: acesso() }, extra || {}))
+          });
+          const json = await resposta.json();
+          if (!json.ok) throw new Error(json.erro || "Falha na gestão.");
+          return json.dados;
+        } catch (erro) {
+          falha = erro;
+          const rede = /failed to fetch|network|load failed/i.test(String(erro.message));
+          if (!rede || tentativa === 1) {
+            if (rede) throw new Error("Não consegui falar com a planilha. Tente de novo.");
+            throw erro;
+          }
+        }
+      }
+      throw falha;
     }
 
     function msg(texto, erro) {
@@ -125,8 +189,9 @@
         ligar();
       } catch (erro) {
         if (/não confere/i.test(erro.message)) return sair(erro.message);
-        tela.innerHTML = "";
+        tela.innerHTML = `<button class="verde" id="tentar">Tentar de novo</button>`;
         msg(erro.message, true);
+        document.getElementById("tentar").onclick = () => mostrar();
       }
     }
 
@@ -134,34 +199,64 @@
       const abertos = dados.abertos.map(pedido => `<div class="linha"><span>${esc(pedido.hora)} · ${esc(pedido.cliente)}</span><strong>${reais(pedido.total)}</strong></div>`).join("") || "<p>Nenhum pedido em aberto.</p>";
       const alertas = dados.alertas.map(item => `<p class="aviso">${esc(item.texto)}</p>`).join("") || "<p>Estoque dentro da semana.</p>";
       const comprar = dados.comprar.map(item => `<div class="linha"><span>${esc(item.nome)}</span><strong>Comprar ${esc(item.comprar)} ${esc(item.unidade)}</strong></div>`).join("") || "<p>Nada para comprar agora.</p>";
-      return `<div class="grade"><div class="card"><div>Hoje</div><div class="numero">${reais(dados.totalDia)}</div><div>${dados.qtdDia} vendas</div></div><div class="card"><div>Semana</div><div class="numero">${reais(dados.totalSemana)}</div><div>Perdas ${reais(dados.perdasSemana)}</div></div><div class="card"><div>Pedidos</div><div class="numero">${dados.abertosTotal}</div><div>em aberto</div></div><div class="card"><div>Alertas</div><div class="numero">${dados.alertasTotal}</div><div>de estoque</div></div></div><div class="card"><h2>Pedidos em aberto</h2>${abertos}</div><div class="card"><h2>Estoque</h2>${alertas}</div><div class="card"><h2>Comprar</h2>${comprar}</div>`;
+      return `<div class="faixa verde"><strong>O dia da loja</strong><p>Vendas de balcão, pedidos que chegaram do cardápio, alertas de estoque e o que comprar nesta semana.</p></div>
+        <div class="grade">
+          <article class="card"><div>Hoje</div><div class="numero" style="color:var(--verde)">${reais(dados.totalDia)}</div><div>${dados.qtdDia} vendas</div></article>
+          <article class="card"><div>Semana</div><div class="numero" style="color:var(--laranja)">${reais(dados.totalSemana)}</div><div>Perdas ${reais(dados.perdasSemana)}</div></article>
+          <article class="card"><div>Pedidos</div><div class="numero" style="color:#c4890a">${dados.abertosTotal}</div><div>em aberto</div></article>
+          <article class="card"><div>Alertas</div><div class="numero" style="color:var(--terracota)">${dados.alertasTotal}</div><div>de estoque</div></article>
+        </div>
+        <div class="mosaico"><div class="card"><h2>Pedidos em aberto</h2>${abertos}</div><div class="card"><h2>Estoque</h2>${alertas}</div><div class="card"><h2>Comprar</h2>${comprar}</div></div>`;
     }
 
     function htmlVendas(vendas) {
-      const secoes = [["Sucos", id => id.startsWith("suco-")],["Detox", id => id.startsWith("detox-")],["Overnight", id => id === "overnight-oats"],["Smoothies", id => id.startsWith("smoothie-")],["Sanduíche", id => id === "sanduiche"],["Bebidas e café", id => !id.startsWith("suco-") && !id.startsWith("detox-") && !id.startsWith("smoothie-") && id !== "overnight-oats" && id !== "sanduiche"]];
-      const blocos = secoes.map(([titulo, filtro]) => {
+      const secoes = [
+        ["Sucos naturais", id => id.startsWith("suco-"), "#1E5427"],
+        ["Sucos detox", id => id.startsWith("detox-"), "#145C2A"],
+        ["Overnight oats", id => id === "overnight-oats", "#2F8F4E"],
+        ["Smoothies", id => id.startsWith("smoothie-"), "#1C7A38"],
+        ["Sanduíche", id => id === "sanduiche", "#7A4E32"],
+        ["Bebidas e café", id => !id.startsWith("suco-") && !id.startsWith("detox-") && !id.startsWith("smoothie-") && id !== "overnight-oats" && id !== "sanduiche", "#C54E1A"]
+      ];
+      const blocos = secoes.map(([titulo, filtro, cor]) => {
         const itens = catalogo.produtos.filter(produto => filtro(produto.id));
         if (!itens.length) return "";
-        return `<div class="card"><h2>${titulo}</h2>${itens.map(produto => `<div class="linha"><div><strong>${esc(produto.nome)}</strong><div>${reais(produto.preco)}</div>${grupos(produto.id).map(([grupo, opcoes]) => `<div class="opcoes" data-grupo="${esc(produto.id)}">${opcoes.map(opcao => `<button type="button" data-opcao="${esc(opcao.id)}" data-produto="${esc(produto.id)}">${esc(opcao.nome)}</button>`).join("")}</div>`).join("")}</div><button class="laranja" data-vender="${esc(produto.id)}">Lançar</button></div>`).join("")}</div>`;
+        return `<section class="bloco"><h2 class="titulo-secao" style="background:${cor}">${titulo}</h2><div class="vitrine">${itens.map(produto => `<article class="produto"><strong>${esc(produto.nome)}</strong><div class="numero" style="color:${cor}">${reais(produto.preco)}</div>${grupos(produto.id).map(([, opcoes]) => `<div class="opcoes">${opcoes.map(opcao => `<button type="button" data-opcao="${esc(opcao.id)}" data-produto="${esc(produto.id)}">${esc(opcao.nome)}</button>`).join("")}</div>`).join("")}<button class="laranja" data-vender="${esc(produto.id)}">Lançar venda</button></article>`).join("")}</div></section>`;
       }).join("");
       const lista = vendas.map(({ venda, itens }) => `<div class="linha"><span>${esc(venda.hora)} · ${esc(venda.cliente || "Balcão")} · ${esc(itens.map(item => item.quantidade + "x " + item.nome).join(", "))}</span><strong>${reais(venda.total)}</strong></div>`).join("") || "<p>Nenhuma venda hoje.</p>";
-      return `<div class="card"><input id="cliente-venda" placeholder="Nome do cliente, se houver"><input id="obs-venda" placeholder="Observação"></div>${blocos}<div class="card"><h2>Já lançadas hoje</h2>${lista}</div>`;
+      return `<div class="faixa laranja"><strong>Vender no balcão</strong><p>Escolha o item e lance. A venda baixa a receita no estoque na hora.</p></div><div class="card"><input id="cliente-venda" placeholder="Nome do cliente, se houver"><input id="obs-venda" placeholder="Observação"></div>${blocos}<div class="card"><h2>Já lançadas hoje</h2>${lista}</div>`;
     }
 
     function htmlPedidos(lista) {
-      if (!lista.length) return `<div class="card">Nenhum pedido ainda.</div>`;
-      return lista.map(({ pedido, itens, link }) => `<div class="card"><strong>${esc(pedido.hora)} · ${esc(pedido.cliente)}</strong><p>${esc(pedido.status)} · ${esc(pedido.entrega)}${pedido.endereco ? " · " + esc(pedido.endereco) : ""}</p><p>${esc(itens.map(item => item.quantidade + "x " + item.nome + (item.detalhe ? " (" + item.detalhe + ")" : "")).join(" · "))}</p><p><strong>${reais(pedido.total)}</strong></p>${pedido.status === "recebido" ? `<button class="verde" data-confirmar="${esc(pedido.id)}">Confirmar</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> ` : ""}<a href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a></div>`).join("");
+      const faixa = `<div class="faixa ouro"><strong>Pedidos do cardápio</strong><p>Confirmar aceita o pedido e baixa o estoque. Recusar devolve o pedido e não mexe no estoque.</p></div>`;
+      if (!lista.length) return `${faixa}<div class="card">Nenhum pedido chegou do cardápio ainda.</div>`;
+      return faixa + `<div class="mosaico">${lista.map(({ pedido, itens, link }) => `<article class="card"><strong>${esc(pedido.hora)} · ${esc(pedido.cliente)}</strong><p><span class="chip ${esc(pedido.status)}">${esc(pedido.status)}</span> ${esc(pedido.entrega)}${pedido.endereco ? " · " + esc(pedido.endereco) : ""}</p><p>${esc(itens.map(item => item.quantidade + "x " + item.nome + (item.detalhe ? " (" + item.detalhe + ")" : "")).join(" · "))}</p><p class="numero">${reais(pedido.total)}</p>${pedido.status === "recebido" ? `<button class="verde" data-confirmar="${esc(pedido.id)}">Confirmar</button> <button class="fantasma" data-recusar="${esc(pedido.id)}">Recusar</button> ` : ""}<a href="${esc(link)}" target="_blank" rel="noopener">WhatsApp</a></article>`).join("")}</div>`;
     }
 
     function htmlEstoque(dados) {
-      const alertas = dados.alertas.map(item => `<p class="aviso">${esc(item.texto)}</p>`).join("") || "<p>Sem alerta agora.</p>";
-      const linhas = dados.insumos.map(item => `<div class="linha"><div><strong>${esc(item.nome)}</strong><div>${esc(item.estoque)} ${esc(item.unidade)} · mín ${esc(item.minimo)} · máx ${esc(item.maximo)}</div></div></div>`).join("");
-      return `<div class="card">${alertas}</div><div class="card">${linhas}</div>`;
+      const grupos = new Map();
+      dados.insumos.forEach(item => {
+        const categoria = item.categoria || "Outros";
+        if (!grupos.has(categoria)) grupos.set(categoria, []);
+        grupos.get(categoria).push(item);
+      });
+      const secoes = [...grupos.entries()].map(([categoria, itens]) => {
+        const cor = CORES[categoria] || "#1E5427";
+        const cards = itens.map(item => {
+          const maximo = Number(item.maximo) || 0;
+          const estoque = Number(item.estoque) || 0;
+          const largura = maximo > 0 ? Math.max(0, Math.min(100, (estoque / maximo) * 100)) : 0;
+          const nivel = estoque < 0 ? "negativo" : estoque < Number(item.minimo) ? "baixo" : maximo > 0 && estoque > maximo ? "alto" : "ok";
+          return `<article class="insumo ${nivel}" data-nome="${esc(item.nome.toLowerCase())}"><div class="titulo-secao" style="background:${cor}">${esc(categoria)}</div><h2>${esc(item.nome)}</h2><p class="qtd">${esc(item.estoque)} <small>${esc(item.unidade)}</small></p><div class="barra"><span style="width:${largura}%;background:${cor}"></span></div><p>mín ${esc(item.minimo)} · máx ${esc(item.maximo)}</p><div class="lancar"><input data-qtd="${esc(item.id)}" type="number" min="0" step="0.01" placeholder="Qtd"><button class="verde" data-somar="${esc(item.id)}">Entrar</button><button class="ouro" data-contagem="${esc(item.id)}" data-estoque="${esc(item.estoque)}">Gravar contagem</button></div></article>`;
+        }).join("");
+        return `<section class="bloco"><h2 class="titulo-secao" style="background:${cor}">${esc(categoria)}</h2><div class="mosaico">${cards}</div></section>`;
+      }).join("");
+      return `<div class="faixa verde"><strong>Estoque da semana</strong><p>Entrar soma uma compra ou reposição. Gravar contagem troca o número pelo que está na prateleira. Venda, pedido confirmado e perda já baixam sozinhos.</p></div><input id="busca-estoque" placeholder="Buscar insumo"><div id="lista-estoque">${secoes}</div>`;
     }
 
     function htmlCompras(dados) {
-      const lista = dados.lista.map(item => `<div class="linha"><div><strong>${esc(item.nome)}</strong><div>${esc(item.motivo)}</div><div>Estoque ${esc(item.estoque)} ${esc(item.unidade)} · comprar ${esc(item.comprar)}</div></div><button class="laranja" data-comprar="${esc(item.insumoId)}" data-qtd="${esc(item.comprar)}">Recebi</button></div>`).join("") || "<p>Nada para comprar nesta semana.</p>";
-      return `<div class="card"><p>Semana ${esc(dados.semana)}. A compra cobre o mínimo ou o ritmo de venda, o que for maior.</p><button class="verde" id="gravar-lista">Guardar lista da semana</button></div><div class="card">${lista}</div>`;
+      const lista = dados.lista.map(item => `<article class="card"><h2>${esc(item.nome)}</h2><p>${esc(item.motivo)}</p><p class="qtd">${esc(item.comprar)} <small>${esc(item.unidade)}</small></p><p>Na loja: ${esc(item.estoque)} ${esc(item.unidade)}</p><button class="laranja" data-comprar="${esc(item.insumoId)}" data-qtd="${esc(item.comprar)}">Recebi</button></article>`).join("") || "<p>Nada para comprar nesta semana.</p>";
+      return `<div class="faixa laranja"><strong>Compras da semana ${esc(dados.semana)}</strong><p>A lista olha o estoque e o ritmo de venda. Compra o que falta para a semana, sem encher até o máximo. Recebi soma no estoque.</p></div><div class="card"><button class="verde" id="gravar-lista">Guardar lista da semana</button></div><div class="mosaico">${lista}</div>`;
     }
 
     function htmlPerdas(dados) {
@@ -169,10 +264,20 @@
       const motivos = [["validade","Validade"],["preparo","Preparo"],["manipulacao","Manipulação"],["queda","Queda"],["brinde","Brinde"],["outro","Outro"]].map(([id, nome]) => `<option value="${id}">${nome}</option>`).join("");
       const percentual = dados.vendasSemana > 0 ? Math.round((dados.totalSemana / dados.vendasSemana) * 100) : 0;
       const linhas = dados.perdas.map(item => `<div class="linha"><span>${esc(item.data)} ${esc(item.hora)} · ${esc(item.nome)} · ${esc(item.motivo)}</span><strong>${reais(item.valor)}</strong></div>`).join("") || "<p>Nenhuma perda lançada.</p>";
-      return `<div class="card"><p>Perdas da semana ${reais(dados.totalSemana)} · vendas ${reais(dados.vendasSemana)} · ${percentual}%</p><select id="perda-insumo">${opcoes}</select><input id="perda-qtd" type="number" min="0" step="0.01" placeholder="Quantidade"><select id="perda-motivo">${motivos}</select><input id="perda-obs" placeholder="Observação"><button class="laranja" id="lancar-perda">Lançar perda</button></div><div class="card">${linhas}</div>`;
+      return `<div class="faixa marrom"><strong>Perdas</strong><p>Perda baixa o estoque e entra no controle da semana. Não conta como venda, então não aumenta a compra pelo ritmo.</p></div><div class="mosaico"><div class="card"><p>Perdas da semana ${reais(dados.totalSemana)} · vendas ${reais(dados.vendasSemana)} · ${percentual}%</p><select id="perda-insumo">${opcoes}</select><input id="perda-qtd" type="number" min="0" step="0.01" placeholder="Quantidade"><select id="perda-motivo">${motivos}</select><input id="perda-obs" placeholder="Observação"><button class="laranja" id="lancar-perda">Lançar perda</button></div><div class="card">${linhas}</div></div>`;
+    }
+
+    function quantidadeDe(id) {
+      const campo = document.querySelector(`[data-qtd="${id}"]`);
+      return campo ? Number(campo.value) : NaN;
     }
 
     function ligar() {
+      const busca = document.getElementById("busca-estoque");
+      if (busca) busca.oninput = () => {
+        const texto = busca.value.trim().toLowerCase();
+        document.querySelectorAll("[data-nome]").forEach(card => { card.hidden = texto && !card.dataset.nome.includes(texto); });
+      };
       document.querySelectorAll(".opcoes button").forEach(botao => botao.onclick = () => {
         const grupo = botao.parentElement;
         const ligado = botao.classList.contains("escolhida");
@@ -185,6 +290,26 @@
         try {
           const venda = await api("lancarVenda", { cliente: document.getElementById("cliente-venda").value, observacao: document.getElementById("obs-venda").value, itens: [{ produtoId, quantidade: 1, selecao }] });
           msg("Venda lançada. " + reais(venda.total));
+          mostrar();
+        } catch (erro) { msg(erro.message, true); }
+      });
+      document.querySelectorAll("[data-somar]").forEach(botao => botao.onclick = async () => {
+        const quantidade = quantidadeDe(botao.dataset.somar);
+        if (!quantidade || quantidade <= 0) return msg("Diga quanto entrou no estoque.", true);
+        try {
+          await api("registrarCompra", { insumoId: botao.dataset.somar, quantidade, custo: 0, observacao: "Entrada lançada no estoque" });
+          msg("Entrada lançada no estoque.");
+          mostrar();
+        } catch (erro) { msg(erro.message, true); }
+      });
+      document.querySelectorAll("[data-contagem]").forEach(botao => botao.onclick = async () => {
+        const informado = quantidadeDe(botao.dataset.contagem);
+        if (!Number.isFinite(informado) || informado < 0) return msg("Diga a quantidade que está na prateleira.", true);
+        const delta = informado - Number(botao.dataset.estoque || 0);
+        if (Math.abs(delta) < 0.0001) return msg("O estoque já está nessa quantidade.");
+        try {
+          const resposta = await api("ajuste", { id: botao.dataset.contagem, delta, observacao: "Contagem da prateleira" });
+          msg("Contagem gravada. Saldo " + resposta.saldo);
           mostrar();
         } catch (erro) { msg(erro.message, true); }
       });
